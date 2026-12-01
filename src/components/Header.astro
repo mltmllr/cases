@@ -1,0 +1,23 @@
+---
+import { cases, url } from '../config/site';
+
+interface Props { current?: string }
+const { current } = Astro.props;
+
+const links = [
+  { id: 'home', label: 'Home', href: url('/') },
+  ...cases.map((c) => ({ id: c.id, label: c.label, href: url(c.path) })),
+];
+---
+
+<header class="site-nav">
+  <a href={url('/')} class="site-nav-logo" aria-label="Malte Möller, home"><em>Malte</em>&nbsp;Möller</a>
+  <button class="site-nav-toggle" type="button" aria-label="Open or close menu" aria-expanded="false" aria-controls="site-menu">&#9776;</button>
+  <nav aria-label="Main navigation" style="height:100%">
+    <ul class="site-nav-links" id="site-menu">
+      {links.map((l) => (
+        <li><a href={l.href} aria-current={current === l.id ? 'page' : undefined}>{l.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+</header>

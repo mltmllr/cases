@@ -1,0 +1,72 @@
+---
+import CaseStudy, { type CaseData } from '../../components/CaseStudy.astro';
+
+/* Facts from the repository mltmllr/ga4-property-auditor (README, CLAUDE.md, ROADMAP, server.js). */
+const data: CaseData = {
+  id: 'ga4',
+  path: '/projects/ga4-property-auditor/',
+  tone: 'crimson',
+  badge: 'Web app · Internal tool',
+  title: 'GA4 Property',
+  accent: 'Auditor',
+  tagline: 'A repeatable audit for GA4 configuration',
+  intro:
+    'A checklist web app for analytics consultants: 68 checks in 11 categories, a status and notes per check, and a structured Markdown log that is saved straight into the project repository.',
+  metaDescription:
+    'GA4 Property Auditor: a web app with 68 checks in 11 categories for auditing Google Analytics 4 properties, with Markdown audit logs saved into the project repository.',
+  problem: {
+    title: 'GA4 audits are<br />usually ad hoc.',
+    text: [
+      'A GA4 property spreads its configuration over many admin screens: data streams, retention, consent, custom definitions, audiences, attribution, access. Without a fixed checklist, every audit looks different and findings end up in personal notes.',
+      'The auditor turns the review into the same structured process every time and stores the result where the rest of the project lives: in version control.',
+    ],
+  },
+  features: {
+    title: '68 checks.<br />11 categories.',
+    items: [
+      { title: 'Full property scope', text: 'Property settings, data streams, privacy, events, custom definitions, audiences, Google Ads, integrations, attribution, access and filters.' },
+      { title: 'Status and notes', text: 'Each check is marked OK, Needs fix or N/A, with optional notes for the finding.' },
+      { title: 'Progress tracking', text: 'A sticky header shows how much of the audit is complete.' },
+      { title: 'Markdown export', text: 'A timestamped log with summary statistics, tables and automatically generated action items.' },
+      { title: 'Saved to the repository', text: 'The log is written to docs/ga-property-audit-logs/ in the selected project repository.' },
+      { title: 'Repository picker', text: 'Autocomplete lists the available project repositories, so the log lands in the right place.' },
+    ],
+  },
+  flow: {
+    title: 'From checklist<br />to audit trail.',
+    intro: 'The browser does the work. The server only lists repositories and writes the finished file.',
+    steps: [
+      { k: 'Start', text: 'Enter the GA4 property and pick the project repository', accent: true },
+      { k: 'Audit', text: 'Work through 68 checks, set a status and add notes' },
+      { k: 'Log', text: '“Log Current State” builds the Markdown report in the browser' },
+      { k: 'Save', text: 'The server writes YYYY-MM-DDTHH-MM-SS_property-name.md into the repository' },
+      { k: 'Result', text: 'A versioned audit history that can be compared over time', accent: true },
+    ],
+  },
+  engineering: [
+    { title: 'No build step', text: 'The whole interface is one HTML file with inline CSS and vanilla JavaScript. It starts with a single command and has nothing to compile.' },
+    { title: 'Two-endpoint API', text: 'An Express server serves the app and exposes GET /api/repos and POST /api/save-log. Everything else happens in the browser.' },
+    { title: 'Audits as code', text: 'Because logs are Markdown files inside the project repository, every audit is diffable, reviewable and kept with the implementation it describes.' },
+    { title: 'Safe file handling', text: 'Property names are sanitised for file names, the target repository must exist, and the log folder is created on demand. The tool runs locally by design.' },
+  ],
+  facts: [
+    ['Stack', 'Node.js 18+, Express, vanilla HTML, CSS and JavaScript'],
+    ['Scope', '68 checks in 11 categories'],
+    ['Output', 'Markdown with tables, summary and action items'],
+    ['Log location', '<repo>/docs/ga-property-audit-logs/'],
+    ['Runs', 'Locally, single command'],
+    ['Repository', 'Private'],
+  ],
+  shipped: [
+    'Complete checklist with status and notes per check',
+    'Progress tracking',
+    'Markdown export saved into the project repository',
+  ],
+  next: [
+    'Move the interface to the shared dark design system used by the other tools',
+  ],
+  nextCase: { label: 'DataLayer Spec Validator', path: '/projects/datalayer-spec-validator/' },
+};
+---
+
+<CaseStudy data={data} />

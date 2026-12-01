@@ -1,0 +1,39 @@
+---
+/**
+ * Projekt-Kachel. Ohne `href` (Coming soon) ist die Kachel rein informativ:
+ * kein Link, keine Projektseite. `beta`/`dev`: helles Label, Link ohne orangen CTA.
+ */
+interface Props {
+  name: string;
+  subtitle?: string;
+  description?: string;
+  badge: string;
+  status: 'live' | 'beta' | 'dev' | 'soon';
+  /** Eigener Projekt-Akzent (z. B. Sonification). */
+  accent?: 'sono';
+  href?: string;
+  externalHref?: string;
+  externalLabel?: string;
+}
+const { name, subtitle, description, badge, status, accent, href, externalHref, externalLabel } = Astro.props;
+const badgeClass = accent === 'sono' ? 'badge-sono' : { live: 'au-badge-crimson', beta: 'badge-sky', dev: 'badge-neutral', soon: 'au-badge-slate' }[status];
+const dotClass = accent === 'sono' ? 'status-dot-sono' : { live: 'au-status-dot-danger au-status-dot-pulse', beta: 'status-dot-sky', dev: 'status-dot-neutral', soon: 'au-status-dot-idle' }[status];
+---
+
+<article class:list={['project-card', status === 'live' && 'is-live au-card-trace-crimson', (status === 'beta' || status === 'dev') && 'is-live is-beta', status === 'soon' && 'is-soon', accent === 'sono' && 'card-sono']}>
+  <span class:list={['au-badge', badgeClass]}>
+    <span class:list={['au-status-dot', dotClass]} style="width:6px;height:6px;margin-right:6px;"></span>
+    {badge}
+  </span>
+  <h3 class="project-name">{name}</h3>
+  {subtitle && <p class="project-subtitle">{subtitle}</p>}
+  {description && <p class="project-desc">{description}</p>}
+  {(href || externalHref) && (
+    <div class="project-actions">
+      {href && <a href={href} class:list={['au-btn', status === 'live' ? 'au-btn-primary' : 'au-btn-secondary btn-project', accent === 'sono' && 'btn-sono']}>Project page &rarr;</a>}
+      {externalHref && (
+        <a href={externalHref} class="au-btn au-btn-secondary" rel="noopener">{externalLabel} <span aria-hidden="true">&nearr;</span></a>
+      )}
+    </div>
+  )}
+</article>

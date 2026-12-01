@@ -1,0 +1,120 @@
+---
+/**
+ * Case-study page for a tool, in the layout of the project pages
+ * (compact hero, sections with label and title, tiles, flow, key facts).
+ */
+import Base from '../layouts/Base.astro';
+import Hero from './Hero.astro';
+import Section from './Section.astro';
+import { url } from '../config/site';
+
+export interface Tile { title: string; text: string }
+export interface CaseData {
+  id: string;
+  path: string;
+  tone: 'crimson' | 'copper' | 'rose' | 'steel';
+  badge: string;
+  title: string;
+  accent: string;
+  tagline: string;
+  intro: string;
+  metaDescription: string;
+  problem: { title: string; text: string[] };
+  features: { title: string; items: Tile[] };
+  flow: { title: string; intro: string; steps: { k: string; text: string; accent?: boolean }[] };
+  engineering: Tile[];
+  facts: [string, string][];
+  shipped: string[];
+  next: string[];
+  nextCase: { label: string; path: string };
+}
+
+interface Props { data: CaseData }
+const { data: c } = Astro.props;
+const label = `au-text-${c.tone}`;
+---
+
+<Base title={`${c.title} ${c.accent}`} description={c.metaDescription} path={c.path} current={c.id}>
+  <Hero compact>
+    <a href={url('/#cases')} class="hero-back">&larr; All case studies</a>
+    <span class={`au-badge au-badge-${c.tone} hero-badge`}>
+      <span class="au-status-dot au-status-dot-info" style="width:6px;height:6px;margin-right:6px;"></span>
+      {c.badge}
+    </span>
+    <h1>{c.title}<br /><span class="accent">{c.accent}</span></h1>
+    <h2 class="hero-h2">{c.tagline}</h2>
+    <p class="hero-sub">{c.intro}</p>
+    <div class="hero-actions">
+      <a href="#how-it-works" class="au-btn au-btn-secondary au-btn-lg">How it works</a>
+      <a href="#facts" class="au-btn au-btn-secondary au-btn-lg">Key facts</a>
+    </div>
+  </Hero>
+
+  <Section id="problem" label="The problem" labelClass={label} title={c.problem.title} narrow>
+    {c.problem.text.map((p) => <p class="sect-desc case-text">{p}</p>)}
+  </Section>
+
+  <Section id="features" label="What it does" labelClass={label} title={c.features.title} void>
+    <div class="grid-3 sect-grid">
+      {c.features.items.map((f) => (
+        <div class={`au-card au-card-trace-${c.tone} feature-item`}>
+          <h3>{f.title}</h3>
+          <p>{f.text}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section id="how-it-works" label="How it works" labelClass={label} title={c.flow.title}>
+    <p class="sect-desc" slot="intro">{c.flow.intro}</p>
+    <div class="au-card flow">
+      {c.flow.steps.map((s, i) => (
+        <>
+          {i > 0 && <div class="flow-arrow" aria-hidden="true">&darr;</div>}
+          <div class:list={['flow-node', { accent: s.accent }]}><span class="flow-k">{s.k}</span>{s.text}</div>
+        </>
+      ))}
+    </div>
+  </Section>
+
+  <Section id="engineering" label="Engineering" labelClass={label} title="Under the hood." void>
+    <div class="grid-2 sect-grid">
+      {c.engineering.map((e) => (
+        <div class="au-card feature-item">
+          <h3 class={label}>{e.title}</h3>
+          <p>{e.text}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section id="facts" label="At a glance" labelClass={label} title="Key facts.">
+    <ul class="facts">
+      {c.facts.map(([k, v]) => (
+        <li><span class="k">{k}</span><span class="v">{v}</span></li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section id="status" label="Status" labelClass={label} title="Where it stands." void>
+    <div class="grid-2 sect-grid">
+      <div class={`au-card au-card-trace-${c.tone} feature-item`}>
+        <h3>Shipped</h3>
+        <ul class="case-list">{c.shipped.map((s) => <li>{s}</li>)}</ul>
+      </div>
+      <div class="au-card feature-item">
+        <h3>Next</h3>
+        <ul class="case-list">{c.next.map((s) => <li>{s}</li>)}</ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section center>
+    <h2 class="sect-title" slot="intro" style="font-size:clamp(1.5rem,3vw,var(--au-text-3xl))">Next case study.</h2>
+    <p class="sect-desc" slot="intro" style="margin-bottom:var(--au-space-8)">The repository is private. A code walkthrough is available on request.</p>
+    <div class="hero-actions">
+      <a href={url(c.nextCase.path)} class="au-btn au-btn-secondary au-btn-lg">{c.nextCase.label} &rarr;</a>
+      <a href={url('/#cases')} class="au-btn au-btn-secondary au-btn-lg">&larr; All case studies</a>
+    </div>
+  </Section>
+</Base>

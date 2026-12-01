@@ -1,0 +1,76 @@
+---
+import CaseStudy, { type CaseData } from '../../components/CaseStudy.astro';
+
+/* Facts from the repository mltmllr/gtm-ai-toolkit (README, CHANGELOG, ROADMAP, docs/vision.md, source). Client names and IDs left out on purpose. */
+const data: CaseData = {
+  id: 'gtm',
+  path: '/projects/gtm-ai-toolkit/',
+  tone: 'copper',
+  badge: 'MCP server · MVP',
+  title: 'GTM AI',
+  accent: 'Toolkit',
+  tagline: 'Google Tag Manager, operated in plain language',
+  intro:
+    'An MCP server that connects Claude Code to the Google Tag Manager API. It reads, explains, audits and edits containers and creates versions, without opening the GTM interface. Write access is limited to development containers by design.',
+  metaDescription:
+    'GTM AI Toolkit: an MCP server that lets Claude Code read, audit, explain and edit Google Tag Manager containers. 31 tools, 9 audit rules, dev-container-only safety model.',
+  problem: {
+    title: 'GTM was built for clicks,<br />not for scale.',
+    text: [
+      'Tag Manager containers grow over years: tags nobody owns, triggers nobody remembers, Custom HTML that was copied once and changed twice. A simple question such as “why does this tag not fire on this page?” means clicking through dozens of tags, triggers and variables.',
+      'Auditing a container by hand takes hours and is hard to repeat. The toolkit gives an AI assistant structured, safe access to the container, so these questions can be asked and answered in a conversation.',
+    ],
+  },
+  features: {
+    title: '31 tools.<br />One conversation.',
+    items: [
+      { title: 'GTM API v2 coverage', text: '22 tools wrap the Tag Manager API: containers, workspaces, tags, triggers, variables and versions.' },
+      { title: 'Container analysis', text: 'load_container, explain_tag, trace_firing_chain, find_dependencies and search_container explain why a tag fires and what depends on a variable.' },
+      { title: 'Smart edits', text: 'modify_tag_script, create_tag_wired, apply_changes and snapshot_version change a container and wire new tags to their triggers in one step.' },
+      { title: 'Audit engine', text: 'Nine rules: orphan triggers and variables, paused tags, tags without a firing trigger, duplicate triggers, unresolved variable references, hardcoded secrets, sequencing cycles and load-order risks.' },
+      { title: 'Script analyzer', text: 'Reads the JavaScript inside Custom HTML tags: extracts variable references, detects issues, categorises content and applies script updates.' },
+      { title: 'Dev-container safety', text: 'Every call is checked against the client configuration. Only containers with the role “dev” are reachable. Live containers are refused.' },
+    ],
+  },
+  flow: {
+    title: 'Claude Code meets<br />the GTM API.',
+    intro: 'The toolkit runs as an MCP server next to Claude Code. A question in plain language becomes a sequence of tool calls.',
+    steps: [
+      { k: 'You ask', text: '“Why does the pageview tag not fire on /products?”', accent: true },
+      { k: 'Claude Code', text: 'Picks the tools: trace_firing_chain, explain_tag' },
+      { k: 'MCP server', text: 'Dev-container check, rate limiter, in-memory session state' },
+      { k: 'GTM API v2', text: 'Reads or writes the development container' },
+      { k: 'You get', text: 'An explanation, an audit finding or a new container version', accent: true },
+    ],
+  },
+  engineering: [
+    { title: 'AI-Optimized Format (AOF)', text: 'The GTM export is nested and ID-based. AOF flattens it into an explicit relationship format with deterministic slug keys, so a language model can read and edit it reliably. A bidirectional converter keeps round-trip fidelity, and a diff module compares snapshots.' },
+    { title: 'Relationship graph', text: 'The container parser builds a graph with reverse indexes: tag to triggers, trigger to tags, variable to its users. Audit rules and analysis tools work on this graph, not on raw JSON.' },
+    { title: 'Fuzzy entity resolver', text: 'Tags, triggers and variables can be addressed by slug, partial slug or a fragment of their name, the way people refer to them in a conversation.' },
+    { title: 'Quota-aware API access', text: 'A rate limiter keeps calls at one per second and retries with exponential backoff, up to five times, so long sessions do not hit the API quota.' },
+  ],
+  facts: [
+    ['Stack', 'Node.js 20, ES modules, Model Context Protocol SDK, googleapis, Zod'],
+    ['Interface', 'MCP server over stdio, started by Claude Code'],
+    ['Authentication', 'Google Cloud service account'],
+    ['Tests', 'Vitest, 125 tests'],
+    ['Validated on', 'A real client development container with 37 tags, 83 triggers and 94 variables'],
+    ['Status', 'MVP, version 0.1.0'],
+    ['Repository', 'Private'],
+  ],
+  shipped: [
+    'Core toolkit: MCP server, container parser, script analyzer, audit engine',
+    'Connection to a live development container via service account',
+    'AOF converter with diff, plus 9 high-level analysis and edit tools',
+  ],
+  next: [
+    'Expose the audit engine as MCP tools (audit_container, fix_finding)',
+    'Fingerprint check against concurrent edits in the GTM interface',
+    'End-to-end write test: read, modify, create a version',
+    'Playwright-based live debugging in GTM preview mode',
+  ],
+  nextCase: { label: 'GA4 Property Auditor', path: '/projects/ga4-property-auditor/' },
+};
+---
+
+<CaseStudy data={data} />
