@@ -1,0 +1,12 @@
+---
+import { cases, url } from '../config/site';
+---
+
+<footer class="site-footer">
+  <div class="au-trace-divider trace"></div>
+  <div class="wordmark"><span class="au-text-glow-crimson">Malte</span>&nbsp;Möller</div>
+  <p class="footer-claim">Development Portfolio<br />Applied AI and Analytics Engineering</p>
+  <ul class="footer-links">
+    {cases.map((c) => <li><a href={url(c.path)}>{c.label}</a></li>)}
+  </ul>
+</footer>
