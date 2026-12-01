@@ -1,0 +1,77 @@
+---
+import CaseStudy, { type CaseData } from '../../components/CaseStudy.astro';
+
+/* Facts from the repository mltmllr/datalayer-spec-validator (README, CLAUDE.md, ROADMAP, package.json). Client names and measurement IDs left out on purpose. */
+const data: CaseData = {
+  id: 'datalayer',
+  path: '/projects/datalayer-spec-validator/',
+  tone: 'rose',
+  badge: 'Web app · v1.1',
+  title: 'DataLayer Spec',
+  accent: 'Validator',
+  tagline: 'Tracking specs that test themselves',
+  intro:
+    'A web app that checks the window.dataLayer of a live website against its tracking specification. Pick a test case, read the spec, press one button, and watch automated browser tests report their results in real time.',
+  metaDescription:
+    'DataLayer Spec Validator: a web app that validates window.dataLayer implementations against tracking specs with automated Playwright tests and real-time results.',
+  problem: {
+    title: 'Specs and implementations<br />drift apart.',
+    text: [
+      'A tracking specification is a document. The implementation is code on a live site, often written by another team. Checking one against the other means opening the browser console, clicking through forms and comparing objects by hand, and the test traffic ends up in the live analytics property.',
+      'The validator puts the specification and an automated test side by side, so developers can check their own implementation without an analyst in the loop.',
+    ],
+  },
+  features: {
+    title: 'One spec.<br />One button.',
+    items: [
+      { title: 'Several test cases', text: 'Four modes across a Shopware 6 shop and a WordPress blog: internal search and newsletter signup on each platform.' },
+      { title: 'Automated browser tests', text: 'Headless Chromium opens the live page, fills in forms, clicks buttons and captures every dataLayer push.' },
+      { title: 'Protected live data', text: 'During a test, the live GA4 measurement ID is swapped for a test property, so test events stay out of production reports.' },
+      { title: 'Real-time results', text: 'Each step, debug output and assertion is streamed to the browser with Server-Sent Events as it happens.' },
+      { title: 'Spec as single source', text: 'One spec file defines events, properties, expected values, target URLs and test steps. It drives the interface and the assertions.' },
+      { title: 'Consent handling', text: 'Cookie banners are handled with fallback chains for several consent tools, including a DOM-removal fallback when a click fails.' },
+    ],
+  },
+  flow: {
+    title: 'From spec<br />to verdict.',
+    intro: 'The server runs one test at a time and streams every step back to the browser.',
+    steps: [
+      { k: 'Select', text: 'Choose a test case and read its specification', accent: true },
+      { k: 'Launch', text: 'The server starts headless Chromium (one test at a time, 60-second limit)' },
+      { k: 'Prepare', text: 'Open the target URL, handle the consent banner, reroute GA requests' },
+      { k: 'Act', text: 'Search or sign up like a user and capture the dataLayer pushes' },
+      { k: 'Validate', text: 'Compare every push with the expected events and values' },
+      { k: 'Result', text: 'Pass or fail per assertion, streamed live to the browser', accent: true },
+    ],
+  },
+  engineering: [
+    { title: 'Streaming test runs', text: 'Express exposes the spec as JSON and each test run as a Server-Sent Events stream. The browser renders steps and assertions as they arrive.' },
+    { title: 'Request interception', text: 'Playwright intercepts outgoing GA requests and replaces the measurement ID on the fly. Verifying this end to end is the next roadmap item.' },
+    { title: 'Guardrails', text: 'Concurrent runs are refused with HTTP 429, and every run stops after 60 seconds, so one stuck page cannot block the server.' },
+    { title: 'Ready to host', text: 'A BASE_PATH option runs the app under a sub-path. It is deployed with pm2 behind nginx, with proxy buffering turned off for the event stream.' },
+  ],
+  facts: [
+    ['Stack', 'Node.js 18+, Express, Playwright (Chromium), vanilla JavaScript'],
+    ['Transport', 'JSON API and Server-Sent Events'],
+    ['Platforms tested', 'Shopware 6, WordPress'],
+    ['Events', 'Internal search and newsletter signup'],
+    ['Deployment', 'pm2 behind an nginx reverse proxy'],
+    ['Version', '1.1.0'],
+    ['Repository', 'Private'],
+  ],
+  shipped: [
+    'Four test cases on two platforms with live Playwright runs',
+    'GA measurement-ID swap during tests',
+    'Real-time result stream and hosting setup',
+  ],
+  next: [
+    'Load specs and test steps per project, to make the validator client-agnostic',
+    'Verify the measurement-ID swap end to end',
+    'Host several clients on one instance, with optional access control',
+    'Keep a history of past test runs',
+  ],
+  nextCase: { label: 'agentUnit OS', path: '/projects/agentunit-os/' },
+};
+---
+
+<CaseStudy data={data} />

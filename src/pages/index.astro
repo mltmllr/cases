@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { url } from '../config/site';
+
+const themes = [
+  { trace: 'crimson', title: 'Agent systems', text: 'Multi-agent setups and MCP servers that give AI assistants structured, permissioned access to real tools, with approvals and safety limits built in.' },
+  { trace: 'copper', title: 'Measurement engineering', text: 'Tooling for Google Tag Manager, GA4 and the dataLayer: auditing, debugging and validating tracking implementations at scale.' },
+  { trace: 'steel', title: 'Engineering practice', text: 'Tests, changelogs, roadmaps and architecture notes in every repository. Safety by design, such as dev-only access and protected live data.' },
+];
+
+const stack = [
+  ['Languages', 'JavaScript (Node.js), TypeScript'],
+  ['Protocols', 'Model Context Protocol (MCP), REST, Server-Sent Events'],
+  ['Libraries', 'Playwright, Express, Vitest, Zod, googleapis'],
+  ['Platforms', 'Google Tag Manager API v2, Google Analytics 4, Claude Code'],
+  ['This site', 'Astro, static, no tracking, built and deployed with GitHub Actions'],
+];
+---
+
+<Base path="/" current="home">
+  <Hero>
+    <h1>Applied AI and <span class="accent">Analytics Engineering</span></h1>
+    <p class="hero-sub">Four case studies from my own development work: an agent operating system and three tools for Google Tag Manager, GA4 and dataLayer quality.</p>
+    <p class="hero-credit">Development portfolio of Malte Möller</p>
+  </Hero>
+
+  <Section id="cases" label="Case studies" title="Selected work.">
+    <div class="grid-2 sect-grid">
+      <ProjectCard
+        name="agentUnit OS"
+        subtitle="A Sovereign Agent OS"
+        description="A sovereign agent operating system: a team of AI agents that works on your accounts, under your rules."
+        badge="Invite Only Closed Beta"
+        status="beta"
+        href={url('/projects/agentunit-os/')}
+      />
+      <ProjectCard
+        name="GTM AI Toolkit"
+        subtitle="MCP server for Google Tag Manager"
+        description="Lets Claude Code read, explain, audit and edit GTM containers through 31 tools, with write access limited to development containers."
+        badge="MCP server · MVP"
+        status="dev"
+        href={url('/projects/gtm-ai-toolkit/')}
+      />
+      <ProjectCard
+        name="GA4 Property Auditor"
+        subtitle="Checklist web app"
+        description="68 checks in 11 categories for GA4 property configuration, exported as a Markdown audit log into the project repository."
+        badge="Web app · Internal tool"
+        status="dev"
+        href={url('/projects/ga4-property-auditor/')}
+      />
+      <ProjectCard
+        name="DataLayer Spec Validator"
+        subtitle="Automated tracking tests"
+        description="Validates a live site's dataLayer against its tracking spec with Playwright, streams results in real time and keeps test hits out of live GA4 data."
+        badge="Web app · v1.1"
+        status="dev"
+        href={url('/projects/datalayer-spec-validator/')}
+      />
+    </div>
+  </Section>
+
+  <Section id="focus" label="Across the cases" title="What the work shows." void>
+    <div class="grid-3 sect-grid">
+      {themes.map((t) => (
+        <div class={`au-card au-card-trace-${t.trace} feature-item`}>
+          <h3>{t.title}</h3>
+          <p>{t.text}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section id="stack" label="Toolbox" title="Stack.">
+    <ul class="facts">
+      {stack.map(([k, v]) => (
+        <li><span class="k">{k}</span><span class="v">{v}</span></li>
+      ))}
+    </ul>
+  </Section>
+</Base>
