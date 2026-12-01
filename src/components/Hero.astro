@@ -1,0 +1,11 @@
+---
+import Circuit from './Circuit.astro';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+---
+
+<section class:list={['hero', { 'hero-compact': compact }]}>
+  <Circuit />
+  <div class="scanline"></div>
+  <slot />
+</section>
