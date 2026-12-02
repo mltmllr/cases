@@ -1,0 +1,139 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Section from '../../components/Section.astro';
+import { nextCase, url } from '../../config/site';
+import '../../styles/charts.css';
+
+/* Based on an earlier analytics demo page: all charts and their rendering code are taken over,
+   names of the old brand and of a client are replaced. */
+const next = nextCase('charts');
+
+const charts = [
+  { id: 'commitBarChart', type: 'Bar chart', title: 'Commit activity, last 30 days', full: true },
+  { id: 'areaChart', type: 'Area chart', title: 'Test coverage over time', full: true },
+  { id: 'donutChart', type: 'Donut chart', title: 'Repositories by objective' },
+  { id: 'trendChart', type: 'Multi-line chart', title: 'Agent task trends, 30 days' },
+  { id: 'ganttChart', type: 'Timeline', title: 'Project timelines', full: true },
+  { id: 'radarChart', type: 'Radar chart', title: 'Agent capabilities' },
+  { id: 'stackedBarChart', type: 'Stacked bar chart', title: 'Lines of code by language' },
+  { id: 'heatmapChart', type: 'Calendar heatmap', title: 'Commit frequency, 52 weeks', full: true },
+  { id: 'sortedHeatmapChart', type: 'Sorted heatmap', title: 'Agent activity by hour', full: true },
+  { id: 'continuousHeatmapChart', type: 'Continuous heatmap', title: 'Repository complexity vs. test coverage', full: true },
+  { id: 'horizonChart', type: 'Horizon chart', title: 'Weekly commit velocity, 7 agents', full: true },
+  { id: 'barcodeChart', type: 'Barcode chart', title: 'Commit timestamps, last 90 days', full: true },
+  { id: 'candlestickChart', type: 'Candlestick chart', title: 'Daily code velocity: open, close, high, low' },
+  { id: 'sortedGroupsChart', type: 'Sorted groups', title: 'Test results by repository' },
+  { id: 'arcDiagramChart', type: 'Arc diagram', title: 'Agent collaboration network', full: true },
+];
+
+const metrics = [
+  { tone: 'crimson', target: '14', label: 'Repositories' },
+  { tone: 'copper', target: '847', label: 'Total commits' },
+  { tone: 'steel', target: '512', label: 'Tests passing' },
+  { tone: 'success', target: '98.4', decimal: '1', suffix: '%', label: 'Success rate' },
+];
+
+const engineering = [
+  { title: 'Plain SVG, no library', text: 'Every chart is built from SVG elements created in JavaScript, scaled through the viewBox. No Chart.js, no D3, no build-time chart tooling.' },
+  { title: 'Animated on view', text: 'An IntersectionObserver starts each chart when it scrolls into view: lines draw in through stroke-dashoffset, bars grow, cells fade in one after another.' },
+  { title: 'Interactive', text: 'One shared tooltip for all charts. Hovering a legend entry highlights its series, hovering a node in the arc diagram highlights its connections.' },
+  { title: 'Reproducible demo data', text: 'A seeded pseudo-random generator produces the data, so the charts look the same on every visit and stay easy to compare.' },
+];
+
+const facts: [string, string][] = [
+  ['Stack', 'Vanilla JavaScript, inline SVG, CSS'],
+  ['Dependencies', 'None'],
+  ['Chart types', '15, plus animated metric cards'],
+  ['Code', 'About 1,500 lines in one script'],
+  ['Data', 'Illustrative demo data, generated with a seeded random function'],
+  ['Built with', 'Claude Code, specified, reviewed and tested by me'],
+  ['Status', 'Demo, showcase'],
+];
+---
+
+<Base
+  title="SVG Dashboard Charts"
+  description="SVG Dashboard Charts: 15 interactive, animated chart types for analytics dashboards, built with plain SVG and vanilla JavaScript, without any chart library."
+  path="/projects/svg-dashboard-charts/"
+  current="charts"
+  tone="crimson"
+>
+  <Hero compact>
+    <a href={url('/#cases')} class="hero-back">&larr; All case studies</a>
+    <span class="au-badge t-badge hero-badge">
+      <span class="au-status-dot t-dot" style="width:6px;height:6px;margin-right:6px;"></span>
+      Demo &middot; Showcase
+    </span>
+    <h1>SVG Dashboard <span class="accent">Charts</span></h1>
+    <h2 class="hero-h2">15 chart types. Zero dependencies.</h2>
+    <p class="hero-sub">A dashboard of interactive, animated charts for analytics reporting, from bar and donut charts to horizon, candlestick and arc diagrams. Drawn with plain SVG and JavaScript, without any chart library.</p>
+    <div class="hero-actions">
+      <a href="#gallery" class="au-btn au-btn-secondary au-btn-lg">See the charts</a>
+      <a href="#facts" class="au-btn au-btn-secondary au-btn-lg">Key facts</a>
+    </div>
+  </Hero>
+
+  <Section id="idea" label="The idea" labelClass="t-text" title="How far does plain SVG go?" narrow>
+    <p class="sect-desc case-text">Analytics dashboards usually pull in a chart library. That adds weight and dependencies, and every chart ends up looking like the library’s default.</p>
+    <p class="sect-desc case-text">This demo answers a simple question: how far can plain SVG and a few lines of JavaScript go when an AI agent writes the code? The answer is below: 15 chart types, one script, no dependencies, in the colours of the design system.</p>
+  </Section>
+
+  <Section id="overview" label="Overview" labelClass="t-text" title="At a glance." void>
+    <div class="metric-cards" data-animate-counters>
+      {metrics.map((m) => (
+        <div class="metric-card" data-accent={m.tone}>
+          <div class={`metric-card-value au-text-${m.tone}`} data-target={m.target} data-decimal={m.decimal} data-suffix={m.suffix}>{m.target}{m.suffix}</div>
+          <div class="metric-card-label">{m.label}</div>
+        </div>
+      ))}
+    </div>
+    <p class="demo-note">All figures and charts on this page show illustrative demo data.</p>
+  </Section>
+
+  <Section id="gallery" label="Gallery" labelClass="t-text" title="Fifteen charts, one script.">
+    <p class="sect-desc" slot="intro">Hover the charts for details. Every chart is rendered in the browser with inline SVG and CSS.</p>
+    <div class="chart-grid">
+      {charts.map((c) => (
+        <figure class:list={['chart-container', { 'chart-full': c.full }]}>
+          <span class="chart-type">{c.type}</span>
+          <figcaption class="chart-title">{c.title}</figcaption>
+          <div id={c.id}></div>
+        </figure>
+      ))}
+    </div>
+    <div class="tech-note">
+      <strong>Every chart rendered with inline SVG and CSS.</strong> No Chart.js, D3 or Observable, zero external dependencies.
+    </div>
+  </Section>
+
+  <Section id="engineering" label="Engineering" labelClass="t-text" title="Under the hood." void>
+    <div class="grid-2 sect-grid">
+      {engineering.map((e) => (
+        <div class="au-card t-trace feature-item">
+          <h3 class="t-title">{e.title}</h3>
+          <p>{e.text}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section id="facts" label="At a glance" labelClass="t-text" title="Key facts.">
+    <ul class="facts">
+      {facts.map(([k, v]) => (
+        <li><span class="k">{k}</span><span class="v">{v}</span></li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section center>
+    <div class="hero-actions">
+      <a href={url(next.path)} class="au-btn au-btn-secondary au-btn-lg">Next: {next.label} &rarr;</a>
+      <a href={url('/#cases')} class="au-btn au-btn-secondary au-btn-lg">&larr; All case studies</a>
+    </div>
+  </Section>
+</Base>
+
+<script>
+  import '../../scripts/charts.js';
+</script>

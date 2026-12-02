@@ -24,6 +24,8 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
+      - name: Base path from repository name
+        run: echo "SITE_BASE=/${GITHUB_REPOSITORY#*/}" >> "$GITHUB_ENV"
       - name: Install
         run: npm install --no-audit --no-fund
       - name: Build
@@ -31,7 +33,7 @@ jobs:
       - name: Test (including dist/ checks)
         run: npm test
       - name: Linkcheck
-        run: npm run check:links -- dist --site https://mltmllr.github.io --base /dev-portfolio
+        run: npm run check:links -- dist --site https://mltmllr.github.io --base "$SITE_BASE"
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:

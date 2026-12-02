@@ -6,13 +6,13 @@
 import Base from '../layouts/Base.astro';
 import Hero from './Hero.astro';
 import Section from './Section.astro';
-import { url } from '../config/site';
+import { nextCase, url, type CaseId, type Tone } from '../config/site';
 
 export interface Tile { title: string; text: string }
 export interface CaseData {
-  id: string;
+  id: CaseId;
   path: string;
-  tone: 'crimson' | 'copper' | 'rose' | 'steel';
+  tone: Tone;
   badge: string;
   title: string;
   accent: string;
@@ -28,22 +28,22 @@ export interface CaseData {
   facts: [string, string][];
   shipped: string[];
   next: string[];
-  nextCase: { label: string; path: string };
 }
 
 interface Props { data: CaseData }
 const { data: c } = Astro.props;
-const label = `au-text-${c.tone}`;
+const label = 't-text';
+const next = nextCase(c.id);
 ---
 
-<Base title={`${c.title} ${c.accent}`} description={c.metaDescription} path={c.path} current={c.id}>
+<Base title={`${c.title} ${c.accent}`} description={c.metaDescription} path={c.path} current={c.id} tone={c.tone}>
   <Hero compact>
     <a href={url('/#cases')} class="hero-back">&larr; All case studies</a>
-    <span class={`au-badge au-badge-${c.tone} hero-badge`}>
+    <span class="au-badge t-badge hero-badge">
       <span class="au-status-dot au-status-dot-warning" style="width:6px;height:6px;margin-right:6px;"></span>
       {c.badge}
     </span>
-    <h1>{c.title}<br /><span class="accent">{c.accent}</span></h1>
+    <h1>{c.title} <span class="accent">{c.accent}</span></h1>
     <h2 class="hero-h2">{c.tagline}</h2>
     <p class="hero-sub">{c.intro}</p>
     <div class="hero-actions">
@@ -59,16 +59,16 @@ const label = `au-text-${c.tone}`;
   <Section id="features" label="What it does" labelClass={label} title={c.features.title} void>
     <div class="grid-3 sect-grid">
       {c.features.items.map((f) => (
-        <div class={`au-card au-card-trace-${c.tone} feature-item`}>
-          <h3>{f.title}</h3>
+        <div class="au-card t-trace feature-item">
+          <h3 class="t-title">{f.title}</h3>
           <p>{f.text}</p>
         </div>
       ))}
     </div>
     {c.highlight && (
-      <div class={`au-card au-card-trace-${c.tone} case-highlight`}>
-        <span class="role-k">{c.highlight.k}</span>
-        <h3>{c.highlight.title}</h3>
+      <div class="au-card t-trace case-highlight">
+        <span class="role-k t-text">{c.highlight.k}</span>
+        <h3 class="t-title">{c.highlight.title}</h3>
         <p>{c.highlight.text}</p>
       </div>
     )}
@@ -76,7 +76,7 @@ const label = `au-text-${c.tone}`;
 
   <Section id="how-it-works" label="How it works" labelClass={label} title={c.flow.title}>
     <p class="sect-desc" slot="intro">{c.flow.intro}</p>
-    <ol class="flow-track" style={`--steps:${c.flow.steps.length};--tone:var(--au-${c.tone}-400);--tone-glow:var(--au-${c.tone}-glow)`}>
+    <ol class="flow-track" style={`--steps:${c.flow.steps.length};--tone:var(--c-400);--tone-glow:var(--c-glow)`}>
       {c.flow.steps.map((s, i) => (
         <li class:list={['flow-step', { accent: s.accent }]}>
           <span class="flow-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
@@ -93,7 +93,7 @@ const label = `au-text-${c.tone}`;
     <div class="grid-2 sect-grid">
       {c.engineering.map((e) => (
         <div class="au-card feature-item">
-          <h3 class={label}>{e.title}</h3>
+          <h3 class="t-title">{e.title}</h3>
           <p>{e.text}</p>
         </div>
       ))}
@@ -110,7 +110,7 @@ const label = `au-text-${c.tone}`;
 
   <Section id="status" label="Status" labelClass={label} title="Where it stands." void>
     <div class="grid-2 sect-grid">
-      <div class={`au-card au-card-trace-${c.tone} feature-item`}>
+      <div class="au-card t-trace feature-item">
         <h3>Shipped</h3>
         <ul class="case-list">{c.shipped.map((s) => <li>{s}</li>)}</ul>
       </div>
@@ -123,7 +123,7 @@ const label = `au-text-${c.tone}`;
 
   <Section center>
     <div class="hero-actions">
-      <a href={url(c.nextCase.path)} class="au-btn au-btn-secondary au-btn-lg">Next: {c.nextCase.label} &rarr;</a>
+      <a href={url(next.path)} class="au-btn au-btn-secondary au-btn-lg">Next: {next.label} &rarr;</a>
       <a href={url('/#cases')} class="au-btn au-btn-secondary au-btn-lg">&larr; All case studies</a>
     </div>
   </Section>

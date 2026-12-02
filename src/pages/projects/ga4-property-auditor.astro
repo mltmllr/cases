@@ -5,7 +5,7 @@ import CaseStudy, { type CaseData } from '../../components/CaseStudy.astro';
 const data: CaseData = {
   id: 'ga4',
   path: '/projects/ga4-property-auditor/',
-  tone: 'crimson',
+  tone: 'sono',
   badge: 'In development · Study',
   title: 'GA4 Property',
   accent: 'Auditor',
@@ -15,14 +15,14 @@ const data: CaseData = {
   metaDescription:
     'GA4 Property Auditor: a web app with 68 checks in 11 categories for auditing Google Analytics 4 properties, with Markdown audit logs saved into the project repository.',
   problem: {
-    title: 'GA4 audits are<br />usually ad hoc.',
+    title: 'GA4 audits are usually ad hoc.',
     text: [
       'A GA4 property spreads its configuration over many admin screens: data streams, retention, consent, custom definitions, audiences, attribution, access. Without a fixed checklist, every audit looks different and findings end up in personal notes.',
       'The auditor turns the review into the same structured process every time and stores the result where the rest of the project lives: in version control.',
     ],
   },
   features: {
-    title: '68 checks.<br />11 categories.',
+    title: '68 checks. 11 categories.',
     items: [
       { title: 'Full property scope', text: 'Property settings, data streams, privacy, events, custom definitions, audiences, Google Ads, integrations, attribution, access and filters.' },
       { title: 'Status and notes', text: 'Each check is marked OK, Needs fix or N/A, with optional notes for the finding.' },
@@ -33,7 +33,7 @@ const data: CaseData = {
     ],
   },
   flow: {
-    title: 'From checklist<br />to audit trail.',
+    title: 'From checklist to audit trail.',
     intro: 'The browser does the work. The server only lists repositories and writes the finished file.',
     steps: [
       { k: 'Start', text: 'Enter the GA4 property and pick the project repository', accent: true },
@@ -66,7 +66,6 @@ const data: CaseData = {
   next: [
     'Move the interface to the shared dark design system used by the other tools',
   ],
-  nextCase: { label: 'DataLayer Spec Validator', path: '/projects/datalayer-spec-validator/' },
 };
 ---
 

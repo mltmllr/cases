@@ -5,24 +5,24 @@ import CaseStudy, { type CaseData } from '../../components/CaseStudy.astro';
 const data: CaseData = {
   id: 'datalayer',
   path: '/projects/datalayer-spec-validator/',
-  tone: 'rose',
+  tone: 'violet',
   badge: 'Web app · v1.1',
   title: 'DataLayer Spec',
   accent: 'Validator',
-  tagline: 'Developers validate their own tracking',
+  tagline: 'Developers validate their own implementation',
   intro:
     'A web app that lets client developers check their window.dataLayer implementation against the tracking specification themselves. Pick a test case, read the spec, press one button, and watch automated browser tests report their results in real time.',
   metaDescription:
     'DataLayer Spec Validator: a self-service web app that lets developers validate their dataLayer implementation against the tracking spec with automated Playwright tests, without alignment rounds with the analytics team.',
   problem: {
-    title: 'Specs and implementations<br />drift apart.',
+    title: 'Specs and implementations drift apart.',
     text: [
       'A tracking specification is a document. The implementation is code on a live site, written by the client’s developers. In my experience, getting the two to match takes several rounds: the developer ships, the analyst checks in the browser console, writes up what is missing, the developer fixes it, and the next round starts. Each round costs days.',
       'The validator removes those rounds. Developers check their own implementation against the spec, see exactly which event or value is wrong, and fix it before they hand over.',
     ],
   },
   features: {
-    title: 'One spec.<br />One button.',
+    title: 'One spec. One button.',
     items: [
       { title: 'Self-service validation', text: 'Developers run the tests themselves, whenever they need to. No analyst has to be in the loop for every iteration.' },
       { title: 'Specs as test cases', text: 'Each tracking spec becomes a test case: events, properties, expected values, target URLs and test steps in one file. Several test cases per project, for any site.' },
@@ -38,7 +38,7 @@ const data: CaseData = {
     text: 'The usual back and forth between analyst and developer, with screenshots, console logs and ticket comments, is replaced by a shared, executable spec. Developers see what is expected, test it on their own, and hand over an implementation that already passes.',
   },
   flow: {
-    title: 'From spec<br />to verdict.',
+    title: 'From spec to verdict.',
     intro: 'The developer starts the test. The server runs it in a real browser and streams every step back.',
     steps: [
       { k: 'Select', text: 'The developer picks a test case and reads its spec', accent: true },
@@ -75,7 +75,6 @@ const data: CaseData = {
     'Export the test scripts as automated end-to-end tests for CI pipelines',
     'Host several clients on one instance, with optional access control',
   ],
-  nextCase: { label: 'Custom Agent OS', path: '/projects/custom-agent-os/' },
 };
 ---
 

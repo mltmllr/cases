@@ -7,7 +7,7 @@ import '../styles/site.css';
 import '../styles/extras.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { DESCRIPTION, SITE_NAME, TAGLINE, absoluteUrl, target, url } from '../config/site';
+import { DESCRIPTION, SITE_NAME, TAGLINE, absoluteUrl, url, type Tone } from '../config/site';
 
 interface Props {
   title?: string;
@@ -19,9 +19,11 @@ interface Props {
   current?: string;
   /** Dot-grid vignette: 'b' (default, as on the case pages) = faded centre, brighter edges; 'a' = the reverse. */
   dots?: 'a' | 'b';
+  /** Colour code of a case page (see `.tone-*` in extras.css). */
+  tone?: Tone;
 }
 
-const { title, description = DESCRIPTION, path = '/', noindex = false, current, dots = 'b' } = Astro.props;
+const { title, description = DESCRIPTION, path = '/', noindex = false, current, dots = 'b', tone } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} | ${TAGLINE}`;
 const canonical = absoluteUrl(path);
 // Every page is noindex, nofollow (owner's decision). Do not make this depend on settings.
@@ -50,7 +52,7 @@ const robots = 'noindex, nofollow';
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
   </head>
-  <body class={`site-dots dots-${dots}`}>
+  <body class={`site-dots dots-${dots}${tone ? ` tone-${tone}` : ''}`}>
     <a href="#main" class="skip-link">Skip to main content</a>
     <Header current={current} />
     <main id="main" class="page">
