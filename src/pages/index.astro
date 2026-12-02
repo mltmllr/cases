@@ -33,8 +33,8 @@ const stack = [
       Built with AI coding agents
     </span>
     <h1>Applied AI and <span class="accent">Analytics Engineering</span></h1>
-    <p class="hero-sub">Four case studies: three tools for Google Tag Manager, GA4 and dataLayer quality, and a custom agent operating system. I am not a software developer by training. I define and specify, AI agents write the code, and I review, test and decide.</p>
-    <p class="hero-credit">Development portfolio of Malte Möller</p>
+    <p class="hero-sub">Five case studies: three tools for Google Tag Manager, dataLayer and GA4 quality, a dependency-free chart kit, and a custom agent operating system. <strong>Please note:</strong> I am not a software developer by training. I define and specify, AI agents write the code, and I review, test and decide.</p>
+    <p class="hero-credit">AI Case Studies by Malte Möller</p>
   </Hero>
 
   <Section id="cases" label="Case studies" title="Selected work.">
@@ -44,37 +44,49 @@ const stack = [
         subtitle="MCP server for Google Tag Manager"
         description="Lets Claude Code read, explain, audit and edit GTM containers through 31 tools, with write access limited to development containers."
         badge="MCP server · MVP"
-        status="dev"
+        tone="copper"
+        dot="warning"
         href={url('/projects/gtm-ai-toolkit/')}
-      />
-      <ProjectCard
-        name="GA4 Property Auditor"
-        subtitle="Checklist web app"
-        description="68 checks in 11 categories for GA4 property configuration, exported as a Markdown audit log into the project repository."
-        badge="In development · Study"
-        status="dev"
-        href={url('/projects/ga4-property-auditor/')}
       />
       <ProjectCard
         name="DataLayer Spec Validator"
         subtitle="Self-service tracking tests"
         description="Lets client developers validate their own dataLayer implementation against the tracking spec, with automated browser tests and live results."
         badge="Web app · v1.1"
-        status="dev"
+        tone="violet"
+        dot="warning"
         href={url('/projects/datalayer-spec-validator/')}
+      />
+      <ProjectCard
+        name="GA4 Property Auditor"
+        subtitle="Checklist web app"
+        description="68 checks in 11 categories for GA4 property configuration, exported as a Markdown audit log into the project repository."
+        badge="In development · Study"
+        tone="sono"
+        dot="warning"
+        href={url('/projects/ga4-property-auditor/')}
+      />
+      <ProjectCard
+        name="SVG Dashboard Charts"
+        subtitle="15 chart types, zero dependencies"
+        description="A dashboard of 15 interactive, animated chart types, from bar and donut to horizon, candlestick and arc diagrams, drawn with plain SVG and JavaScript."
+        badge="Demo · Showcase"
+        tone="crimson"
+        href={url('/projects/svg-dashboard-charts/')}
       />
       <ProjectCard
         name="Custom Agent OS"
         subtitle="A Sovereign Agent OS"
         description="A sovereign agent operating system: a team of AI agents that works on your accounts, under your rules. This website was built with it."
         badge="In Production · Personal Use"
-        status="beta"
+        tone="sky"
+        wide
         href={url('/projects/custom-agent-os/')}
       />
     </div>
   </Section>
 
-  <Section id="how-built" label="How it was built" title="AI writes the code.<br />I own the outcome." void>
+  <Section id="how-built" label="How it was built" title="AI writes the code. I own the outcome." void>
     <p class="sect-desc" slot="intro">Everything on this site, including the site itself, was developed with AI coding agents. My part is the domain knowledge, the specification, the review and the decisions.</p>
     <div class="grid-3 sect-grid">
       {roles.map((r) => (

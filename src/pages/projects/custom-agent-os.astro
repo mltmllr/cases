@@ -12,7 +12,7 @@ const principles = [
   { title: "Transparency", text: "Every change to the setup is logged with a date. Permissions and connections are inventoried. Temporary access is removed after use." },
 ];
 const capabilities = [
-  { title: "Confidential AI for sensitive work", text: "Privacy-critical operations are routed to an encrypted LLM: prompts and data stay encrypted end to end, also during processing, and are not visible to the model provider. Integration of Privatemode is in progress.", highlight: true },
+  { title: "Confidential AI for sensitive work", text: "Privacy-critical operations are routed to an LLM that runs in confidential computing. Prompts and results are encrypted end to end and are decrypted only inside a hardware-isolated environment with encrypted memory, which the client verifies by remote attestation before sending anything. Neither the cloud nor the model provider can read them. Integration of Privatemode is in progress.", highlight: true },
   { title: "A team, not a chatbot", text: "Permanent agents with their own roles, instructions and workspaces, such as coordination, development, editing, research, finance, review and more. One coordinator is your single point of contact. The agents delegate to each other and report back in short summaries." },
   { title: "A second opinion by design", text: "A review agent on a different model provider checks texts, code changes and concepts. It advises and never changes anything itself." },
   { title: "Memory that lasts", text: "Each agent remembers your facts and preferences. A shared knowledge base holds decisions with date and reasoning, tasks, goals and projects. One authoritative source of rules for all agents. Past conversations stay searchable." },
@@ -25,16 +25,17 @@ const capabilities = [
   { title: "Secrets stay secret", text: "Credentials are kept in a vault. Agents see account labels, never passwords, and automatic checks scan for leaked secrets." },
   { title: "Skills library", text: "Recurring procedures are saved as versioned skills, available to every agent, improved by proposal, checked automatically, and rolled back if needed." },
   { title: "Self-documenting", text: "A living inventory of agents, models, permissions, routines and connections, a dated changelog, and a weekly self-check that flags what is out of date." },
-  { title: "Right model for the job", text: "Pick the model and thinking depth per agent, including an encrypted model for privacy-critical work. Automatic fallback when a usage limit is reached." },
+  { title: "Right model for the job", text: "Pick the model and thinking depth per agent, including a confidential-computing model for privacy-critical work. Automatic fallback when a usage limit is reached." },
   { title: "Web, browser and media", text: "Web search, persistent private browser sessions where you take over for sign-ins, image and video generation, and small static sites." },
 ];
 ---
 
 <Base
   title="Custom Agent OS"
-  description="Custom Agent OS, a sovereign agent OS: a team of specialized AI agents that works for you, on accounts you own, under rules you set, with privacy-critical work routed to an encrypted LLM. In production for personal use."
+  description="Custom Agent OS, a sovereign agent OS: a team of specialized AI agents that works for you, on accounts you own, under rules you set, with privacy-critical work routed to a confidential, end-to-end encrypted LLM. In production for personal use."
   path="/projects/custom-agent-os/"
   current="agent-os"
+  tone="sky"
 >
   <Hero compact>
     <a href={url('/#cases')} class="hero-back">&larr; All case studies</a>
@@ -45,11 +46,11 @@ const capabilities = [
     <h1>Custom Agent <span class="accent-sky">OS</span></h1>
     <h2 class="hero-h2">A Sovereign Agent OS</h2>
     <p class="hero-sub">
-      A team of specialized AI agents that works for you, on accounts you own, under rules you set. Privacy-critical work runs on an encrypted LLM. You stay in charge. The system does the work.
+      A team of specialized AI agents that works for you, on accounts you own, under rules you set. Privacy-critical work runs on a confidential, end-to-end encrypted LLM. You stay in charge. The system does the work.
     </p>
   </Hero>
 
-  <Section id="principles" label="Principles" labelClass="text-sky" title="Ownership. Control.<br />Replaceability. Transparency.">
+  <Section id="principles" label="Principles" labelClass="text-sky" title="Ownership. Control. Replaceability. Transparency.">
     <div class="grid-2 sect-grid">
       {principles.map((p) => (
         <div class="au-card au-card-trace-steel feature-item">
@@ -65,7 +66,7 @@ const capabilities = [
       <div class="au-card au-card-trace-steel feature-item built-card">
         <span class="role-k">Privacy</span>
         <h2 id="privacy-title" class="tile-title-sky">Sensitive data stays encrypted</h2>
-        <p>Operations that touch personal or confidential data are routed through an encrypted LLM, so neither the provider nor anyone else can read prompts or results. Integration of <a href="https://www.privatemode.ai/" rel="noopener">Privatemode</a> is in progress.</p>
+        <p>Operations that touch personal or confidential data go to an LLM that runs in confidential computing. Data is encrypted end to end and is decrypted only inside a hardware-isolated, attested environment, so neither the provider nor anyone else can read prompts or results. Integration of <a href="https://www.privatemode.ai/" rel="noopener">Privatemode</a> is in progress.</p>
       </div>
       <div class="au-card au-card-trace-steel feature-item built-card">
         <span class="role-k">Proof of work</span>
