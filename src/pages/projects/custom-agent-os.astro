@@ -4,7 +4,7 @@ import Hero from '../../components/Hero.astro';
 import Section from '../../components/Section.astro';
 import { url } from '../../config/site';
 
-/* Case 1:1 from www.agentunit.com/projects/agentunit-os/ (texts unchanged). No CTA, no form. */
+/* Based on the original project page, renamed to "Custom Agent OS". No CTA, no form. */
 const principles = [
   { title: "Ownership", text: "Your data and results live in your own accounts: your knowledge base, your repositories, your file storage. Nothing is locked into a silo. You can take it all with you at any time." },
   { title: "Control", text: "Nothing is sent, paid, published or deleted without your explicit approval. Every approval is recorded." },
@@ -12,6 +12,7 @@ const principles = [
   { title: "Transparency", text: "Every change to the setup is logged with a date. Permissions and connections are inventoried. Temporary access is removed after use." },
 ];
 const capabilities = [
+  { title: "Confidential AI for sensitive work", text: "Privacy-critical operations are routed to an encrypted LLM: prompts and data stay encrypted end to end, also during processing, and are not visible to the model provider. Integration of Privatemode is in progress.", highlight: true },
   { title: "A team, not a chatbot", text: "Permanent agents with their own roles, instructions and workspaces, such as coordination, development, editing, research, finance, review and more. One coordinator is your single point of contact. The agents delegate to each other and report back in short summaries." },
   { title: "A second opinion by design", text: "A review agent on a different model provider checks texts, code changes and concepts. It advises and never changes anything itself." },
   { title: "Memory that lasts", text: "Each agent remembers your facts and preferences. A shared knowledge base holds decisions with date and reasoning, tasks, goals and projects. One authoritative source of rules for all agents. Past conversations stay searchable." },
@@ -24,28 +25,27 @@ const capabilities = [
   { title: "Secrets stay secret", text: "Credentials are kept in a vault. Agents see account labels, never passwords, and automatic checks scan for leaked secrets." },
   { title: "Skills library", text: "Recurring procedures are saved as versioned skills, available to every agent, improved by proposal, checked automatically, and rolled back if needed." },
   { title: "Self-documenting", text: "A living inventory of agents, models, permissions, routines and connections, a dated changelog, and a weekly self-check that flags what is out of date." },
-  { title: "Right model for the job", text: "Pick the model and thinking depth per agent. Automatic fallback when a usage limit is reached." },
+  { title: "Right model for the job", text: "Pick the model and thinking depth per agent, including an encrypted model for privacy-critical work. Automatic fallback when a usage limit is reached." },
   { title: "Web, browser and media", text: "Web search, persistent private browser sessions where you take over for sign-ins, image and video generation, and small static sites." },
 ];
 ---
 
 <Base
-  dots="b"
-  title="agentUnit OS"
-  description="agentUnit OS, a sovereign agent OS: a team of specialized AI agents that works for you, on accounts you own, under rules you set. Invite only, closed beta."
-  path="/projects/agentunit-os/"
-  current="agentunit-os"
+  title="Custom Agent OS"
+  description="Custom Agent OS, a sovereign agent OS: a team of specialized AI agents that works for you, on accounts you own, under rules you set, with privacy-critical work routed to an encrypted LLM. In production for personal use."
+  path="/projects/custom-agent-os/"
+  current="agent-os"
 >
   <Hero compact>
     <a href={url('/#cases')} class="hero-back">&larr; All case studies</a>
     <span class="au-badge badge-sky hero-badge">
       <span class="au-status-dot status-dot-sky" style="width:6px;height:6px;margin-right:6px;"></span>
-      Invite Only Closed Beta
+      In Production &middot; Personal Use
     </span>
-    <h1>agentUnit <span class="accent-sky">OS</span></h1>
+    <h1>Custom Agent <span class="accent-sky">OS</span></h1>
     <h2 class="hero-h2">A Sovereign Agent OS</h2>
     <p class="hero-sub">
-      A team of specialized AI agents that works for you, on accounts you own, under rules you set. You stay in charge. The system does the work.
+      A team of specialized AI agents that works for you, on accounts you own, under rules you set. Privacy-critical work runs on an encrypted LLM. You stay in charge. The system does the work.
     </p>
   </Hero>
 
@@ -60,11 +60,17 @@ const capabilities = [
     </div>
   </Section>
 
-  <section class="sect built-by" aria-labelledby="built-by-title">
-    <div class="sect-inner">
+  <section class="sect built-by" aria-labelledby="privacy-title">
+    <div class="sect-inner grid-2 built-grid">
       <div class="au-card au-card-trace-steel feature-item built-card">
-        <h2 id="built-by-title" class="tile-title-sky">Built by using it</h2>
-        <p>Nearly all agentUnit operations are carried out with agentUnit OS itself. We run on what we build.</p>
+        <span class="role-k">Privacy</span>
+        <h2 id="privacy-title" class="tile-title-sky">Sensitive data stays encrypted</h2>
+        <p>Operations that touch personal or confidential data are routed through an encrypted LLM, so neither the provider nor anyone else can read prompts or results. Integration of <a href="https://www.privatemode.ai/" rel="noopener">Privatemode</a> is in progress.</p>
+      </div>
+      <div class="au-card au-card-trace-steel feature-item built-card">
+        <span class="role-k">Proof of work</span>
+        <h2 class="tile-title-sky">This website was built with it</h2>
+        <p>Planning, code, tests and deployment of this portfolio were done by agents of the Custom Agent OS, reviewed and approved by me.</p>
       </div>
     </div>
   </section>
@@ -72,7 +78,7 @@ const capabilities = [
   <Section id="capabilities" label="Capabilities" labelClass="text-sky" title="What it can do" void>
     <div class="grid-3 sect-grid">
       {capabilities.map((c) => (
-        <div class="au-card feature-item">
+        <div class:list={['au-card feature-item', { 'au-card-trace-steel cap-highlight': c.highlight }]}>
           <h3 class="tile-title-sky">{c.title}</h3>
           <p>{c.text}</p>
         </div>
@@ -80,7 +86,9 @@ const capabilities = [
     </div>
   </Section>
 
-  <section class="sect sect-center closing">
-    <p class="closing-line"><em>Invite only. Closed beta.</em></p>
-  </section>
+  <Section center>
+    <div class="hero-actions">
+      <a href={url('/#cases')} class="au-btn au-btn-secondary au-btn-lg">&larr; All case studies</a>
+    </div>
+  </Section>
 </Base>

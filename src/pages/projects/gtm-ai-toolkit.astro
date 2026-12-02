@@ -32,6 +32,11 @@ const data: CaseData = {
       { title: 'Dev-container safety', text: 'Every call is checked against the client configuration. Only containers with the role “dev” are reachable. Live containers are refused.' },
     ],
   },
+  highlight: {
+    k: 'Browser add-on',
+    title: 'Test changes on the live website, before they go live.',
+    text: 'A browser add-on injects the development container into the live website. Changes made through the toolkit can be checked on real pages, with real data layers and real consent banners, while visitors still get the published container.',
+  },
   flow: {
     title: 'Claude Code meets<br />the GTM API.',
     intro: 'The toolkit runs as an MCP server next to Claude Code. A question in plain language becomes a sequence of tool calls.',
@@ -40,7 +45,8 @@ const data: CaseData = {
       { k: 'Claude Code', text: 'Picks the tools: trace_firing_chain, explain_tag' },
       { k: 'MCP server', text: 'Dev-container check, rate limiter, in-memory session state' },
       { k: 'GTM API v2', text: 'Reads or writes the development container' },
-      { k: 'You get', text: 'An explanation, an audit finding or a new container version', accent: true },
+      { k: 'Check', text: 'The browser add-on loads the dev container on the live site' },
+      { k: 'You get', text: 'An explanation, an audit finding or a tested container version', accent: true },
     ],
   },
   engineering: [
@@ -55,8 +61,8 @@ const data: CaseData = {
     ['Authentication', 'Google Cloud service account'],
     ['Tests', 'Vitest, 125 tests'],
     ['Validated on', 'A real client development container with 37 tags, 83 triggers and 94 variables'],
+    ['Built with', 'Claude Code, specified, reviewed and tested by me'],
     ['Status', 'MVP, version 0.1.0'],
-    ['Repository', 'Private'],
   ],
   shipped: [
     'Core toolkit: MCP server, container parser, script analyzer, audit engine',

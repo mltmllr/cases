@@ -21,6 +21,8 @@ export interface CaseData {
   metaDescription: string;
   problem: { title: string; text: string[] };
   features: { title: string; items: Tile[] };
+  /** Optional full-width callout below the feature tiles. */
+  highlight?: { k: string; title: string; text: string };
   flow: { title: string; intro: string; steps: { k: string; text: string; accent?: boolean }[] };
   engineering: Tile[];
   facts: [string, string][];
@@ -38,7 +40,7 @@ const label = `au-text-${c.tone}`;
   <Hero compact>
     <a href={url('/#cases')} class="hero-back">&larr; All case studies</a>
     <span class={`au-badge au-badge-${c.tone} hero-badge`}>
-      <span class="au-status-dot au-status-dot-info" style="width:6px;height:6px;margin-right:6px;"></span>
+      <span class="au-status-dot au-status-dot-warning" style="width:6px;height:6px;margin-right:6px;"></span>
       {c.badge}
     </span>
     <h1>{c.title}<br /><span class="accent">{c.accent}</span></h1>
@@ -63,18 +65,28 @@ const label = `au-text-${c.tone}`;
         </div>
       ))}
     </div>
+    {c.highlight && (
+      <div class={`au-card au-card-trace-${c.tone} case-highlight`}>
+        <span class="role-k">{c.highlight.k}</span>
+        <h3>{c.highlight.title}</h3>
+        <p>{c.highlight.text}</p>
+      </div>
+    )}
   </Section>
 
   <Section id="how-it-works" label="How it works" labelClass={label} title={c.flow.title}>
     <p class="sect-desc" slot="intro">{c.flow.intro}</p>
-    <div class="au-card flow">
+    <ol class="flow-track" style={`--steps:${c.flow.steps.length};--tone:var(--au-${c.tone}-400);--tone-glow:var(--au-${c.tone}-glow)`}>
       {c.flow.steps.map((s, i) => (
-        <>
-          {i > 0 && <div class="flow-arrow" aria-hidden="true">&darr;</div>}
-          <div class:list={['flow-node', { accent: s.accent }]}><span class="flow-k">{s.k}</span>{s.text}</div>
-        </>
+        <li class:list={['flow-step', { accent: s.accent }]}>
+          <span class="flow-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <div class="flow-card">
+            <span class="flow-k">{s.k}</span>
+            <span class="flow-text">{s.text}</span>
+          </div>
+        </li>
       ))}
-    </div>
+    </ol>
   </Section>
 
   <Section id="engineering" label="Engineering" labelClass={label} title="Under the hood." void>
@@ -110,10 +122,8 @@ const label = `au-text-${c.tone}`;
   </Section>
 
   <Section center>
-    <h2 class="sect-title" slot="intro" style="font-size:clamp(1.5rem,3vw,var(--au-text-3xl))">Next case study.</h2>
-    <p class="sect-desc" slot="intro" style="margin-bottom:var(--au-space-8)">The repository is private. A code walkthrough is available on request.</p>
     <div class="hero-actions">
-      <a href={url(c.nextCase.path)} class="au-btn au-btn-secondary au-btn-lg">{c.nextCase.label} &rarr;</a>
+      <a href={url(c.nextCase.path)} class="au-btn au-btn-secondary au-btn-lg">Next: {c.nextCase.label} &rarr;</a>
       <a href={url('/#cases')} class="au-btn au-btn-secondary au-btn-lg">&larr; All case studies</a>
     </div>
   </Section>
