@@ -15,14 +15,14 @@ const data: CaseData = {
   metaDescription:
     'GTM AI Toolkit: an MCP server that lets Claude Code read, audit, explain and edit Google Tag Manager containers. 31 tools, 9 audit rules, dev-container-only safety model.',
   problem: {
-    title: 'GTM was built for clicks,<br />not for scale.',
+    title: 'GTM was built for clicks, not for scale.',
     text: [
       'Tag Manager containers grow over years: tags nobody owns, triggers nobody remembers, Custom HTML that was copied once and changed twice. A simple question such as “why does this tag not fire on this page?” means clicking through dozens of tags, triggers and variables.',
       'Auditing a container by hand takes hours and is hard to repeat. The toolkit gives an AI assistant structured, safe access to the container, so these questions can be asked and answered in a conversation.',
     ],
   },
   features: {
-    title: '31 tools.<br />One conversation.',
+    title: '31 tools. One conversation.',
     items: [
       { title: 'GTM API v2 coverage', text: '22 tools wrap the Tag Manager API: containers, workspaces, tags, triggers, variables and versions.' },
       { title: 'Container analysis', text: 'load_container, explain_tag, trace_firing_chain, find_dependencies and search_container explain why a tag fires and what depends on a variable.' },
@@ -38,7 +38,7 @@ const data: CaseData = {
     text: 'A browser add-on injects the development container into the live website. Changes made through the toolkit can be checked on real pages, with real data layers and real consent banners, while visitors still get the published container.',
   },
   flow: {
-    title: 'Claude Code meets<br />the GTM API.',
+    title: 'Claude Code meets the GTM API.',
     intro: 'The toolkit runs as an MCP server next to Claude Code. A question in plain language becomes a sequence of tool calls.',
     steps: [
       { k: 'You ask', text: '“Why does the pageview tag not fire on /products?”', accent: true },
@@ -75,7 +75,6 @@ const data: CaseData = {
     'End-to-end write test: read, modify, create a version',
     'Playwright-based live debugging in GTM preview mode',
   ],
-  nextCase: { label: 'GA4 Property Auditor', path: '/projects/ga4-property-auditor/' },
 };
 ---
 
