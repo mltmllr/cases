@@ -16,7 +16,7 @@ const args = process.argv.slice(2);
 const siteFlag = args.indexOf('--site');
 const site = siteFlag >= 0 ? args.splice(siteFlag, 2)[1] : 'https://mltmllr.github.io';
 const baseFlag = args.indexOf('--base');
-const baseArg = baseFlag >= 0 ? args.splice(baseFlag, 2)[1] : (process.env.SITE_BASE || '/case-studies');
+const baseArg = baseFlag >= 0 ? args.splice(baseFlag, 2)[1] : (process.env.SITE_BASE || '/cases');
 // Astro legt die Dateien ohne base-Präfix ab, die Links tragen es aber. Hier abziehen.
 const basePrefix = baseArg.replace(/\/+$/, '');
 const root = path.resolve(args[0] ?? 'dist');

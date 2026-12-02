@@ -1,13 +1,13 @@
 /**
  * Deploy target: the only place for domain and base path.
  *
- * GitHub Pages: https://mltmllr.github.io/case-studies/
+ * GitHub Pages: https://mltmllr.github.io/cases/
  * The base path must match the repository name. The deploy workflow sets SITE_BASE
  * from the repository name, so a renamed repository only needs a new deploy run.
  * Without SITE_BASE (local builds, tests) the default below applies.
  * `indexable: false` keeps search engines out (noindex, robots.txt Disallow).
  */
-const DEFAULT_BASE = '/case-studies';
+const DEFAULT_BASE = '/cases';
 
 function normalizeBase(value: string | undefined): string {
   const v = (value ?? '').trim();
@@ -22,7 +22,7 @@ export const target = {
   indexable: false,
 } as const;
 
-/** Joins a path to the base path: `joinBase('/case-studies', '/projects/x/')` → `/case-studies/projects/x/`. */
+/** Joins a path to the base path: `joinBase('/cases', '/projects/x/')` → `/cases/projects/x/`. */
 export function joinBase(base: string, path = '/'): string {
   const b = base.replace(/\/+$/, '');
   const p = path.startsWith('/') ? path : `/${path}`;
