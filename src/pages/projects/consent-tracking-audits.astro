@@ -1,0 +1,129 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Section from '../../components/Section.astro';
+import { nextCase, url } from '../../config/site';
+
+/* Text from the draft case-study-consent-tracking-audits.md, mapped onto the case-page structure.
+   Client work: no client or agency names, nothing added beyond the draft. */
+const next = nextCase('consent');
+
+const steps = [
+  { k: 'Inventory', text: 'For large web estates, a crawl with Screaming Frog SEO Spider plus a manual pre-classification of all websites, CMS environments and web applications, done together with the client.', accent: true },
+  { k: 'Design system', text: 'Derived from the agency’s existing website, so every report is generated on-brand as HTML and PDF.' },
+  { k: 'Audit', text: 'An AI agent (Claude Code) running in an isolated virtual machine checks either consent behavior (cookies and tags before consent, behavior on rejection, Consent Mode signals) or the tracking implementation.' },
+  { k: 'Handover', text: 'Findings are structured and written as tickets or briefings for the responsible developers.', accent: true },
+];
+
+const decisions = [
+  { title: 'Manual classification, together with the client', text: 'On a shared domain, you can’t tell from the outside which system and which team sit behind which section. No crawler can know that.' },
+  { title: 'Findings as tickets and briefings', text: 'Every finding is written so the responsible team can act on it directly. The report is a work order, not an archive.' },
+  { title: 'Design system first', text: 'Set up once, every report looks like a finished agency document, with no layout rework.' },
+  { title: 'Isolated VM, read-only access', text: 'The agent works autonomously in auto mode, but has no access to production systems and never changes websites or configurations.' },
+];
+const lastDecision = {
+  title: 'Iterate first, then codify',
+  text: 'Design and content went through several review rounds until they were valid. The result was then captured in reusable skills and scripts, so every subsequent audit is right from the start.',
+};
+
+const mainResult: [string, string][] = [
+  ['Findings', 'Identifiers were sent to Google without consent, cookies were set before consent, the GTM container snippet was implemented incorrectly, and the consent signals in the TCF string contradicted the consent configuration in GTM.'],
+  ['Impact', 'Google Ads had been optimizing on insufficient data for a long time.'],
+  ['Implementation', 'Findings went to the development teams as tickets and were implemented step by step. By my own estimate, the audit was at least 30× faster than a manual one.'],
+];
+
+const moreResults = [
+  { title: 'Tracking debugging, insurance quote calculator', text: 'The agent identified a complex issue with Google Tag Manager’s Preview mode that had previously not been solvable by hand. The result was a briefing for the app developers.' },
+  { title: 'Affiliate tracking debugging', text: 'A misconfigured cookie switch (the logic that decides which channel gets credit for a sale) attributed commissions to the wrong channels. In addition, third-party scripts dynamically loaded as part of the affiliate tracking violated consent.' },
+  { title: 'Further findings', text: 'Multiple implementations of etracker and consent violations by numerous third-party vendors.' },
+];
+---
+
+<Base
+  title="AI-Assisted Consent & Tracking Audits"
+  description="AI-Assisted Consent & Tracking Audits: an AI agent audits consent behavior and tracking implementations, and delivers its findings as ready-to-work tickets for developers."
+  path="/projects/consent-tracking-audits/"
+  current="consent"
+  tone="rose"
+>
+  <Hero compact>
+    <a href={url('/#cases')} class="hero-back">&larr; All case studies</a>
+    <span class="au-badge t-badge hero-badge">
+      <span class="au-status-dot t-dot" style="width:6px;height:6px;margin-right:6px;"></span>
+      Agent workflow &middot; Used in client projects
+    </span>
+    <h1>AI-Assisted Consent &amp; Tracking <span class="accent">Audits</span></h1>
+    <h2 class="hero-h2">Consent and tracking audits at scale</h2>
+    <p class="hero-sub">An AI agent audits consent behavior and tracking implementations, and delivers its findings as ready-to-work tickets for developers.</p>
+    <div class="hero-actions">
+      <a href="#approach" class="au-btn au-btn-secondary au-btn-lg">Approach</a>
+      <a href="#results" class="au-btn au-btn-secondary au-btn-lg">Results</a>
+    </div>
+  </Hero>
+
+  <Section id="problem" label="The problem" labelClass="t-text" title="Consent and tracking errors are invisible." narrow>
+    <p class="sect-desc case-text">They hide in requests, cookies and tag configurations, and only surface as wrong numbers: campaigns optimizing on incomplete data, commissions credited to the wrong channel, data flowing without consent.</p>
+    <p class="sect-desc case-text">Finding them means checking the live system, section by section. On domains that combine multiple CMSs and web applications, that is barely feasible by hand, and the result is outdated by the next release.</p>
+  </Section>
+
+  <Section id="approach" label="Approach" labelClass="t-text" title="Approach.">
+    <ol class="flow-track" style={`--steps:${steps.length};--tone:var(--c-400);--tone-glow:var(--c-glow)`}>
+      {steps.map((s, i) => (
+        <li class:list={['flow-step', { accent: s.accent }]}>
+          <span class="flow-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <div class="flow-card">
+            <span class="flow-k">{s.k}</span>
+            <span class="flow-text">{s.text}</span>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <Section id="decisions" label="Key decisions" labelClass="t-text" title="Key decisions." void>
+    <div class="grid-2 sect-grid">
+      {decisions.map((d) => (
+        <div class="au-card t-trace feature-item">
+          <h3 class="t-title">{d.title}</h3>
+          <p>{d.text}</p>
+        </div>
+      ))}
+    </div>
+    <div class="au-card t-trace case-highlight case-highlight-solo">
+      <h3 class="t-title">{lastDecision.title}</h3>
+      <p>{lastDecision.text}</p>
+    </div>
+  </Section>
+
+  <Section id="results" label="Results" labelClass="t-text" title="Results.">
+    <div class="au-card t-trace result-main">
+      <span class="role-k t-text">Consent audit, insurance</span>
+      <p class="result-scope">Nearly the client’s entire public digital ecosystem: one domain with around 10 websites and web applications running on different CMSs and systems.</p>
+      <ul class="facts result-facts">
+        {mainResult.map(([k, v]) => (
+          <li><span class="k">{k}</span><span class="v">{v}</span></li>
+        ))}
+      </ul>
+      <p class="result-note">A comparable audit was also carried out in the tourism industry.</p>
+    </div>
+    <div class="grid-3 sect-grid">
+      {moreResults.map((r) => (
+        <div class="au-card feature-item">
+          <h3 class="t-title">{r.title}</h3>
+          <p>{r.text}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section id="takeaway" label="Takeaway" labelClass="t-text" title="The agent is the easy part." narrow>
+    <p class="sect-desc case-text">What makes the difference is the groundwork and the iterations until the result is valid. If you know which section belongs to which team and what counts as a finding, you get results that actually get fixed.</p>
+  </Section>
+
+  <Section center>
+    <div class="hero-actions">
+      <a href={url(next.path)} class="au-btn au-btn-secondary au-btn-lg">Next: {next.label} &rarr;</a>
+      <a href={url('/#cases')} class="au-btn au-btn-secondary au-btn-lg">&larr; All case studies</a>
+    </div>
+  </Section>
+</Base>

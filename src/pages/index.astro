@@ -12,7 +12,7 @@ const roles = [
 ];
 
 const themes = [
-  { trace: 'crimson', title: 'Measurement engineering', text: 'Tooling for Google Tag Manager, GA4 and the dataLayer: auditing, debugging and validating tracking implementations at scale.' },
+  { trace: 'crimson', title: 'Measurement engineering', text: 'Tooling for Google Tag Manager, GA4, the dataLayer and consent: auditing, debugging and validating tracking and consent implementations at scale.' },
   { trace: 'copper', title: 'Agent systems', text: 'Multi-agent setups and MCP servers that give AI assistants structured, permissioned access to real tools, with approvals and safety limits built in.' },
   { trace: 'steel', title: 'Engineering practice', text: 'Tests, changelogs, roadmaps and architecture notes in every repository. Safety by design, such as dev-only access and protected live data.' },
 ];
@@ -21,7 +21,7 @@ const stack = [
   ['Languages', 'JavaScript (Node.js), TypeScript'],
   ['Protocols', 'Model Context Protocol (MCP), REST, Server-Sent Events'],
   ['Libraries', 'Playwright, Express, Vitest, Zod, googleapis'],
-  ['Platforms', 'Google Tag Manager API v2, Google Analytics 4, Claude Code, Custom Agentic OS'],
+  ['Platforms', 'Google Tag Manager API v2, Google Analytics 4, Claude Code, Custom Agent OS'],
   ['This site', 'Astro, static, no tracking, built with the Custom Agent OS and deployed with GitHub Actions'],
 ];
 ---
@@ -32,13 +32,20 @@ const stack = [
       <span class="au-status-dot status-dot-sky" style="width:6px;height:6px;margin-right:6px;"></span>
       Built with AI coding agents
     </span>
-    <h1>Applied AI and <span class="accent">Analytics Engineering</span></h1>
-    <p class="hero-sub">Five case studies: three tools for Google Tag Manager, dataLayer and GA4 quality, a dependency-free chart kit, and a custom agent operating system. <strong>Please note:</strong> I am not a software developer by training. I define and specify, AI agents write the code, and I review, test and decide.</p>
-    <p class="hero-credit">AI Case Studies by Malte Möller</p>
+    <h1>AI Tools for <span class="accent">Digital Analytics</span></h1>
+    <p class="hero-sub">Tools I designed for measurement and agent workflows. I'm an analytics consultant, not a software developer: I define and specify, AI agents write the code, and I review, test and decide.</p>
   </Hero>
 
   <Section id="cases" label="Case studies" title="Selected work.">
     <div class="grid-2 sect-grid">
+      <ProjectCard
+        name="AI-Assisted Consent & Tracking Audits"
+        subtitle="Consent and tracking audits at scale"
+        description="An AI agent audits consent behavior and tracking implementations across entire web estates and delivers findings as ready-to-work developer tickets."
+        badge="Agent workflow · Used in client projects"
+        tone="rose"
+        href={url('/projects/consent-tracking-audits/')}
+      />
       <ProjectCard
         name="GTM AI Toolkit"
         subtitle="MCP server for Google Tag Manager"
@@ -60,28 +67,27 @@ const stack = [
       <ProjectCard
         name="GA4 Property Auditor"
         subtitle="Checklist web app"
-        description="68 checks in 11 categories for GA4 property configuration, exported as a Markdown audit log into the project repository."
-        badge="In development · Study"
+        description="68 checks in 11 categories for GA4 property configuration, with results exported as a Markdown audit log to the project repository."
+        badge="Web app · In development"
         tone="sono"
         dot="warning"
         href={url('/projects/ga4-property-auditor/')}
       />
       <ProjectCard
+        name="Custom Agent OS"
+        subtitle="Personal multi-agent system"
+        description="A personal multi-agent system: a team of AI agents working under my rules and approvals. This website was built with it."
+        badge="Agent system · In production (personal use)"
+        tone="sky"
+        href={url('/projects/custom-agent-os/')}
+      />
+      <ProjectCard
         name="SVG Dashboard Charts"
         subtitle="15 chart types, zero dependencies"
         description="A dashboard of 15 interactive, animated chart types, from bar and donut to horizon, candlestick and arc diagrams, drawn with plain SVG and JavaScript."
-        badge="Demo · Showcase"
+        badge="Demo"
         tone="crimson"
         href={url('/projects/svg-dashboard-charts/')}
-      />
-      <ProjectCard
-        name="Custom Agent OS"
-        subtitle="A Sovereign Agent OS"
-        description="A sovereign agent operating system: a team of AI agents that works on your accounts, under your rules. This website was built with it."
-        badge="In Production · Personal Use"
-        tone="sky"
-        wide
-        href={url('/projects/custom-agent-os/')}
       />
     </div>
   </Section>
