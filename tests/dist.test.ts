@@ -19,22 +19,28 @@ const text = (html: string) => html.replace(/<script[\s\S]*?<\/script>|<style[\s
 
 const casePages = ['gtm-ai-toolkit', 'ga4-property-auditor', 'datalayer-spec-validator'];
 
-test('Home: hero and four case cards', { skip }, () => {
+test('Home: AI transparency, four case cards with the agent OS last', { skip }, () => {
   const html = read('index.html');
   assert.match(html, /Analytics Engineering/);
   assert.match(html, /Development portfolio of Malte Möller/);
-  for (const p of ['agentunit-os', ...casePages]) assert.match(html, new RegExp(`href="/dev-portfolio/projects/${p}/"`));
-  assert.equal((main(html).match(/<article class="project-card/g) ?? []).length, 4);
+  assert.match(html, /I am not a software developer by training/);
+  assert.match(html, /id="how-built"/);
+  assert.match(html, /Custom Agentic OS/);
+  const cards = [...main(html).matchAll(/<article class="project-card[\s\S]*?<h3 class="project-name">([^<]+)<\/h3>/g)].map((m) => m[1]);
+  assert.deepEqual(cards, ['GTM AI Toolkit', 'GA4 Property Auditor', 'DataLayer Spec Validator', 'Custom Agent OS']);
+  for (const p of [...casePages, 'custom-agent-os']) assert.match(html, new RegExp(`href="/dev-portfolio/projects/${p}/"`));
 });
 
-test('No agentUnit site branding: header, footer, title', { skip }, () => {
+test('No agentUnit name anywhere on the site', { skip }, () => {
+  for (const f of walk(dist).filter((f) => /\.(html|xml|txt|css|js)$/.test(f))) {
+    assert.doesNotMatch(readFileSync(f, 'utf8'), /agentunit|Private Research Lab|Invite only|Closed beta/i, path.relative(dist, f));
+  }
+  assert.ok(!existsSync(path.join(dist, 'projects', 'agentunit-os')));
+});
+
+test('Footer: confidential note on every page', { skip }, () => {
   for (const f of walk(dist).filter((f) => f.endsWith('.html'))) {
-    const html = readFileSync(f, 'utf8');
-    const chrome = html.replace(/<main[\s\S]*<\/main>/, '');
-    // Outside <main>, "agentUnit" may only appear as the name of the agentUnit OS case (navigation, footer links, page title).
-    const rest = text(chrome).replace(/agentUnit OS/g, '');
-    assert.doesNotMatch(rest, /agentunit/i, path.relative(dist, f));
-    assert.doesNotMatch(chrome, /Private Research Lab/);
+    assert.match(readFileSync(f, 'utf8'), /Confidential &middot; Non-public|Confidential · Non-public/, path.relative(dist, f));
   }
 });
 
@@ -44,15 +50,15 @@ test('Dot background as on the case pages (dots-b) on every page', { skip }, () 
   }
 });
 
-test('agentUnit OS case: texts 1:1, no CTA, no form', { skip }, () => {
-  const html = read('projects/agentunit-os/index.html');
-  assert.match(html, /<h1>agentUnit <span[^>]*>OS<\/span><\/h1>/);
-  assert.match(html, /You stay in charge\. The system does the work\./);
-  for (const t of ['Ownership', 'Control', 'Replaceability', 'Transparency']) assert.match(html, new RegExp(`<h3[^>]*>${t}</h3>`));
+test('Custom Agent OS case: renamed, in production, encrypted LLM, built this site', { skip }, () => {
+  const html = read('projects/custom-agent-os/index.html');
+  assert.match(html, /<h1>Custom Agent <span[^>]*>OS<\/span><\/h1>/);
+  assert.match(html, /In Production &middot; Personal Use|In Production · Personal Use/);
   const m = main(html);
-  assert.equal((m.match(/class="au-card[^"]*feature-item/g) ?? []).length, 19);
-  assert.match(m, /Nearly all agentUnit operations are carried out with agentUnit OS itself\. We run on what we build\./);
-  assert.match(m, /<em>Invite only\. Closed beta\.<\/em>/);
+  for (const t of ['Ownership', 'Control', 'Replaceability', 'Transparency']) assert.match(m, new RegExp(`<h3[^>]*>${t}</h3>`));
+  assert.match(m, /Confidential AI for sensitive work/);
+  assert.match(m, /encrypted LLM/);
+  assert.match(m, /This website was built with it/);
   assert.doesNotMatch(m, /<form\b|au-btn-primary/);
 });
 
@@ -60,8 +66,18 @@ test('Tool cases: all sections present', { skip }, () => {
   for (const p of casePages) {
     const m = main(read(`projects/${p}/index.html`));
     for (const id of ['problem', 'features', 'how-it-works', 'engineering', 'facts', 'status']) assert.match(m, new RegExp(`id="${id}"`), `${p}#${id}`);
-    assert.equal((m.match(/class="flow-node/g) ?? []).length >= 5, true, `${p} flow`);
+    assert.ok((m.match(/class="flow-step/g) ?? []).length >= 5, `${p} flow`);
+    assert.match(m, /au-status-dot-warning/, `${p} orange badge dot`);
+    assert.doesNotMatch(m, /<span class="k">Repository<\/span>|repository is private|Next case study\./i, p);
   }
+  const dl = main(read('projects/datalayer-spec-validator/index.html'));
+  assert.match(dl, /No more alignment rounds/);
+  assert.match(dl, /end-to-end tests/);
+  assert.doesNotMatch(dl, /Shopware|WordPress|Platforms tested|<span class="k">Events<\/span>/);
+  assert.match(main(read('projects/gtm-ai-toolkit/index.html')), /browser add-on/i);
+  const ga4 = main(read('projects/ga4-property-auditor/index.html'));
+  assert.match(ga4, /hosting optional/);
+  assert.match(read('projects/ga4-property-auditor/index.html'), /In development · Study/);
 });
 
 test('No client names or tracking IDs on the site', { skip }, () => {
@@ -85,5 +101,5 @@ test('robots.txt and sitemap use the base path', { skip }, () => {
   assert.match(read('robots.txt'), /Disallow: \//);
   assert.match(read('robots.txt'), /https:\/\/mltmllr\.github\.io\/dev-portfolio\/sitemap-index\.xml/);
   const sm = read('sitemap-0.xml');
-  for (const p of ['agentunit-os', ...casePages]) assert.match(sm, new RegExp(`dev-portfolio/projects/${p}/`));
+  for (const p of ['custom-agent-os', ...casePages]) assert.match(sm, new RegExp(`dev-portfolio/projects/${p}/`));
 });
