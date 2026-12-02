@@ -1,0 +1,96 @@
+/* Additions on top of site.css: flow timeline, callouts, role labels, footer note. */
+
+/* --- Small uppercase label above a tile title --- */
+.role-k {
+  display: inline-block; font-family: var(--au-font-mono); font-size: 0.6875rem;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--site-tile-label);
+  margin-bottom: var(--au-space-2);
+}
+
+/* --- Full-width callout below the feature tiles --- */
+.case-highlight {
+  margin-top: var(--au-space-6); padding: var(--au-space-8);
+  display: grid; grid-template-columns: 12rem 1fr; gap: var(--au-space-2) var(--au-space-8); align-items: start;
+}
+.case-highlight .role-k { grid-row: span 2; padding-top: 0.45em; }
+.case-highlight h3 { font-size: var(--au-text-xl); margin: 0; }
+.case-highlight p { font-size: var(--au-text-base); line-height: 1.7; color: var(--site-tile-text); margin: 0; }
+
+/* --- Custom Agent OS: two highlight cards, highlighted capability --- */
+.built-grid { gap: var(--au-space-6); }
+.built-grid .built-card { max-width: none; margin: 0; }
+.built-card a { color: var(--au-steel-200); text-decoration: underline; text-underline-offset: 3px; }
+.cap-highlight { box-shadow: 0 0 0 1px rgba(126, 168, 186, 0.35), 0 8px 28px rgba(74, 125, 140, 0.22); }
+
+/* --- Flow: numbered steps on a circuit trace --- */
+.flow-track {
+  --node: 48px;
+  position: relative; list-style: none; margin: var(--au-space-12) 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(var(--steps), minmax(0, 1fr)); gap: var(--au-space-4);
+}
+/* The trace: runs through the centre of every node. */
+.flow-track::before {
+  content: ''; position: absolute; top: calc(var(--node) / 2 - 1px); height: 2px;
+  left: calc(100% / var(--steps) / 2); right: calc(100% / var(--steps) / 2);
+  background: linear-gradient(90deg, var(--tone), var(--site-tile-border) 50%, var(--tone));
+}
+/* A pulse of light that travels along the trace. */
+.flow-track::after {
+  content: ''; position: absolute; top: calc(var(--node) / 2 - 2px); height: 4px; width: 90px;
+  left: calc(100% / var(--steps) / 2); border-radius: 2px; opacity: 0;
+  background: linear-gradient(90deg, transparent, var(--tone), transparent);
+  filter: drop-shadow(0 0 6px var(--tone));
+  animation: flow-pulse 6s ease-in-out infinite;
+}
+@keyframes flow-pulse {
+  0% { left: calc(100% / var(--steps) / 2); opacity: 0; }
+  10% { opacity: 1; }
+  80% { opacity: 1; }
+  90%, 100% { left: calc(100% - 100% / var(--steps) / 2 - 90px); opacity: 0; }
+}
+.flow-step { position: relative; display: flex; flex-direction: column; align-items: center; margin: 0; }
+.flow-num {
+  position: relative; z-index: 1; width: var(--node); height: var(--node); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--au-font-mono); font-size: var(--au-text-sm); font-weight: var(--au-weight-semibold);
+  color: var(--tone); background: var(--au-bg-base); border: 2px solid var(--tone);
+  box-shadow: 0 0 0 5px var(--au-bg-base), 0 0 16px var(--tone-glow);
+  margin-bottom: var(--au-space-4);
+}
+.flow-step.accent .flow-num { background: var(--tone); color: #fff; box-shadow: 0 0 0 5px var(--au-bg-base), 0 0 22px var(--tone); }
+.flow-card {
+  flex: 1; width: 100%; text-align: center;
+  background: var(--site-tile-bg); border: 1px solid var(--site-tile-border);
+  border-top: 2px solid var(--site-tile-border); border-radius: var(--au-radius-md);
+  padding: var(--au-space-4) var(--au-space-3);
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+.flow-step.accent .flow-card { border-top-color: var(--tone); }
+.flow-step:hover .flow-card { border-color: var(--site-tile-border-hover); border-top-color: var(--tone); transform: translateY(-3px); box-shadow: var(--au-shadow-lg); }
+.flow-track .flow-k { display: block; font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tone); margin-bottom: var(--au-space-2); }
+.flow-text { display: block; font-size: var(--au-text-sm); line-height: 1.55; color: var(--au-text-primary); }
+
+/* Vertical timeline on narrow screens. */
+@media (max-width: 900px) {
+  .flow-track { grid-template-columns: 1fr; gap: var(--au-space-5); }
+  .flow-track::before { top: 0; bottom: 0; left: calc(var(--node) / 2 - 1px); right: auto; width: 2px; height: auto;
+    background: linear-gradient(180deg, var(--tone), var(--site-tile-border) 50%, var(--tone)); }
+  .flow-track::after { display: none; }
+  .flow-step { flex-direction: row; align-items: stretch; gap: var(--au-space-4); }
+  .flow-num { flex: 0 0 var(--node); margin: 0; }
+  .flow-card { text-align: left; }
+  .case-highlight { grid-template-columns: 1fr; }
+  .case-highlight .role-k { grid-row: auto; padding-top: 0; }
+}
+
+/* --- Footer note --- */
+.footer-confidential {
+  font-family: var(--au-font-mono); font-size: var(--au-text-xs); letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--au-copper-300); margin: var(--au-space-6) 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-track::after { display: none; }
+  .flow-card { transition: none; }
+  .flow-step:hover .flow-card { transform: none; }
+}
