@@ -27,8 +27,9 @@ const order = ['consent-tracking-audits', ...casePages, 'svg-dashboard-charts', 
 test('Home: hero, AI transparency, six colour-coded case cards in order', { skip }, () => {
   const html = read('index.html');
   assert.match(html, /<h1>AI Tools for <span class="accent">Digital Analytics<\/span><\/h1>/);
-  assert.match(html, /Tools, workflows and systems I designed for measurement and AI agents\. I design, specify and validate tools for digital analytics\. AI coding agents implement them; I review the results and decide what ships\./);
-  assert.doesNotMatch(html, /analytics consultant, not a software developer/);
+  assert.match(html, /<p class="hero-sub"[^>]*>I design tools and workflows that help digital analytics teams find tracking and consent issues, check data layer implementations, and make QA repeatable\.<\/p>/);
+  assert.match(html, /<p class="hero-sub"[^>]*>AI coding agents build the tools to my specifications\. I test the results and decide what ships\.<\/p>/);
+  assert.doesNotMatch(html, /Tools, workflows and systems I designed|analytics consultant, not a software developer|I design, specify and validate tools/);
   assert.doesNotMatch(html, /AI Case Studies by Malte Möller|hero-credit/);
   assert.match(html, /Built with AI coding agents/);
   assert.match(main(html), /Content Security Policy \(CSP\), confidential computing \(Privatemode integration in development\)<\/span>/);
