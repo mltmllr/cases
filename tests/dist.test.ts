@@ -22,23 +22,26 @@ const casePages = ['gtm-ai-toolkit', 'datalayer-spec-validator', 'ga4-property-a
 const B = target.base;
 const esc = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-const order = ['consent-tracking-audits', ...casePages, 'custom-agent-os', 'svg-dashboard-charts'];
+const order = ['consent-tracking-audits', ...casePages, 'svg-dashboard-charts', 'custom-agent-os'];
 
 test('Home: hero, AI transparency, six colour-coded case cards in order', { skip }, () => {
   const html = read('index.html');
   assert.match(html, /<h1>AI Tools for <span class="accent">Digital Analytics<\/span><\/h1>/);
-  assert.match(html, /Tools I designed for measurement and agent workflows\. I'm an analytics consultant, not a software developer: I define and specify, AI agents write the code, and I review, test and decide\./);
+  assert.match(html, /Tools, workflows and systems I designed for measurement and AI agents\. I'm an analytics consultant, not a software developer: I define and specify, AI agents write the code, and I review, test and decide\./);
   assert.doesNotMatch(html, /AI Case Studies by Malte Möller|hero-credit/);
   assert.match(html, /Built with AI coding agents/);
   assert.doesNotMatch(html, /Development portfolio/i);
   assert.match(html, /id="how-built"/);
   assert.match(html, /tracking and consent implementations at scale/);
   const cards = [...main(html).matchAll(/<article class="project-card[\s\S]*?<h3 class="project-name">([^<]+)<\/h3>/g)].map((m) => m[1]);
-  assert.deepEqual(cards, ['AI-Assisted Consent &amp; Tracking Audits', 'GTM AI Toolkit', 'DataLayer Spec Validator', 'GA4 Property Auditor', 'Custom Agent OS', 'SVG Dashboard Charts']);
+  assert.deepEqual(cards, ['AI-Assisted Consent &amp; Tracking Audits', 'GTM AI Toolkit', 'DataLayer Spec Validator', 'GA4 Property Auditor', 'SVG Dashboard Charts', 'Custom Agent OS']);
   const tones = [...main(html).matchAll(/<article class="project-card[^"]*tone-([a-z]+)/g)].map((m) => m[1]);
-  assert.deepEqual(tones, ['rose', 'copper', 'violet', 'sono', 'sky', 'crimson']);
+  assert.deepEqual(tones, ['rose', 'copper', 'violet', 'sono', 'crimson', 'sky']);
+  assert.equal((main(html).match(/<article class="project-card[\s\S]*?<span class="au-status-dot t-dot"/g) ?? []).length, 6, 'all card dots in the case colour');
+  assert.doesNotMatch(html, /au-status-dot-warning/);
+  for (const t of ['Model Context Protocol SDK', 'Google Cloud', 'Transparency and Consent Framework \\(TCF\\)', 'Firecrawl, Screaming Frog SEO Spider, headless Chromium', 'GitHub Actions, pm2, nginx']) assert.match(main(html), new RegExp(t), `stack: ${t}`);
   const badges = [...main(html).matchAll(/<article class="project-card[\s\S]*?<span class="au-badge[^>]*>[\s\S]*?<\/span>\s*([^<]+?)\s*<\/span>/g)].map((m) => m[1].replace(/&middot;/g, '·'));
-  assert.deepEqual(badges, ['Agent workflow · Used in client projects', 'MCP server · MVP', 'Web app · v1.1', 'Web app · In development', 'Agent system · In production (personal use)', 'Demo']);
+  assert.deepEqual(badges, ['Agent workflow · Used in client projects', 'MCP server · MVP', 'Web app · v1.1', 'Web app · In development', 'Demo', 'Agent system · In production (personal use)']);
   assert.match(html, /Consent and tracking audits at scale/);
   assert.match(html, /tracking implementations and delivers its findings as ready-to-work developer tickets in an on-brand report\./);
   assert.match(html, /Personal multi-agent system/);
@@ -48,7 +51,7 @@ test('Home: hero, AI transparency, six colour-coded case cards in order', { skip
 });
 
 test('Menu and footer list the cases in the new order; no case count, no old names', { skip }, () => {
-  const labels = ['AI-Assisted Consent &amp; Tracking Audits', 'GTM AI Toolkit', 'DataLayer Spec Validator', 'GA4 Property Auditor', 'Custom Agent OS', 'SVG Dashboard Charts'];
+  const labels = ['AI-Assisted Consent &amp; Tracking Audits', 'GTM AI Toolkit', 'DataLayer Spec Validator', 'GA4 Property Auditor', 'SVG Dashboard Charts', 'Custom Agent OS'];
   for (const f of walk(dist).filter((f) => f.endsWith('.html'))) {
     const h = readFileSync(f, 'utf8');
     const nav = h.slice(h.indexOf('<ul class="site-nav-links"'), h.indexOf('</ul>', h.indexOf('<ul class="site-nav-links"')));
@@ -103,7 +106,8 @@ test('Tool cases: all sections present', { skip }, () => {
     const m = main(read(`projects/${p}/index.html`));
     for (const id of ['problem', 'features', 'how-it-works', 'engineering', 'facts', 'status']) assert.match(m, new RegExp(`id="${id}"`), `${p}#${id}`);
     assert.ok((m.match(/class="flow-step/g) ?? []).length >= 5, `${p} flow`);
-    assert.match(m, /au-status-dot-warning/, `${p} orange badge dot`);
+    assert.match(m, /<span class="au-status-dot t-dot"/, `${p} badge dot in the case colour`);
+    assert.doesNotMatch(m, /au-status-dot-warning/, `${p} no orange dot`);
     assert.doesNotMatch(m, /<span class="k">Repository<\/span>|repository is private|Next case study\./i, p);
   }
   const dl = main(read('projects/datalayer-spec-validator/index.html'));
@@ -166,6 +170,16 @@ test('Every page carries noindex, nofollow', { skip }, () => {
     const html = readFileSync(f, 'utf8');
     assert.match(html, /<meta name="robots" content="noindex, nofollow"/, path.relative(dist, f));
     assert.match(html, /<meta name="googlebot" content="noindex, nofollow"/, path.relative(dist, f));
+  }
+});
+
+test('Case pages: hero circuit and footer use the colour code (CSS hooks present)', { skip }, () => {
+  const css = walk(dist).filter((f) => f.endsWith('.css')).map((f) => readFileSync(f, 'utf8')).join('\n');
+  for (const c of ['cl-a', 'cl-b', 'cl-c', 'cn-a', 'cn-b']) assert.match(css, new RegExp(`\\.hero-circuit \\.${c}\\{(stroke|fill):var\\(--c-[234]00\\)`), c);
+  assert.match(css, /\.footer-confidential\{color:var\(--c-300\)\}/);
+  for (const p of order) {
+    const h = read(`projects/${p}/index.html`);
+    for (const c of ['cl-a', 'cl-b', 'cl-c', 'cn-a', 'cn-b']) assert.match(h, new RegExp(`<g class="${c}"`), `${p} ${c}`);
   }
 });
 

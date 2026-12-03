@@ -28,7 +28,7 @@
 }
 .chart-subtitle {
   font-size: var(--au-text-xs, 0.75rem);
-  color: var(--au-text-tertiary);
+  color: var(--au-slate-300);
   margin-top: calc(-1 * var(--au-space-3));
   margin-bottom: var(--au-space-4);
 }
@@ -162,7 +162,7 @@
 }
 .metric-card-label {
   font-size: var(--au-text-sm);
-  color: var(--au-text-tertiary);
+  color: var(--au-slate-300);
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -172,7 +172,7 @@
   text-align: center;
   font-family: var(--au-font-mono);
   font-size: var(--au-text-sm);
-  color: var(--au-text-tertiary);
+  color: var(--au-slate-300);
   padding: var(--au-space-8) var(--au-space-4);
   border-top: 1px solid var(--au-border-faint);
   margin-top: var(--au-space-12, 4rem);
