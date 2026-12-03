@@ -27,9 +27,11 @@ const order = ['consent-tracking-audits', ...casePages, 'svg-dashboard-charts', 
 test('Home: hero, AI transparency, six colour-coded case cards in order', { skip }, () => {
   const html = read('index.html');
   assert.match(html, /<h1>AI Tools for <span class="accent">Digital Analytics<\/span><\/h1>/);
-  assert.match(html, /Tools, workflows and systems I designed for measurement and AI agents\. I'm an analytics consultant, not a software developer: I define and specify, AI agents write the code, and I review, test and decide\./);
+  assert.match(html, /Tools, workflows and systems I designed for measurement and AI agents\. I design, specify and validate tools for digital analytics\. AI coding agents implement them; I review the results and decide what ships\./);
+  assert.doesNotMatch(html, /analytics consultant, not a software developer/);
   assert.doesNotMatch(html, /AI Case Studies by Malte Möller|hero-credit/);
   assert.match(html, /Built with AI coding agents/);
+  assert.match(main(html), /Content Security Policy \(CSP\), confidential computing \(Privatemode integration in development\)<\/span>/);
   assert.doesNotMatch(html, /Development portfolio/i);
   assert.match(html, /id="how-built"/);
   assert.match(html, /tracking and consent implementations at scale/);
@@ -95,6 +97,13 @@ test('Custom Agent OS case: renamed, in production, confidential LLM, built this
   assert.match(m, /Confidential AI for sensitive work/);
   assert.match(m, /confidential computing/);
   assert.match(m, /remote attestation/);
+  assert.match(html, /<p class="hero-sub">[^<]*Confidential model routing via Privatemode is in development\.\s*<\/p>/);
+  assert.match(html, /<meta name="description" content="[^"]*Confidential model routing via Privatemode is in development\."/);
+  assert.match(m, /<strong>Today:<\/strong>/);
+  assert.match(m, /<strong>In development:<\/strong>/);
+  assert.match(m, /Confidential AI for sensitive work \(in development\)/);
+  assert.match(m, /not yet selectable/);
+  assert.doesNotMatch(html, /Privacy-critical work runs on|work routed to a confidential|Sensitive data stays encrypted|Integration of Privatemode is in progress|Neither the cloud nor the model provider can read them/);
   assert.doesNotMatch(m, /an encrypted LLM|encrypted model/);
   assert.match(html, /<body class="site-dots dots-b tone-sky">/);
   assert.match(m, /This website was built with it/);
@@ -111,7 +120,8 @@ test('Tool cases: all sections present', { skip }, () => {
     assert.doesNotMatch(m, /<span class="k">Repository<\/span>|repository is private|Next case study\./i, p);
   }
   const dl = main(read('projects/datalayer-spec-validator/index.html'));
-  assert.match(dl, /No more alignment rounds/);
+  assert.match(dl, /Fewer QA rounds between analysts and developers\./);
+  assert.doesNotMatch(dl, /No more alignment rounds/);
   assert.match(dl, /end-to-end tests/);
   assert.doesNotMatch(dl, /Shopware|WordPress|Platforms tested|<span class="k">Events<\/span>/);
   assert.match(main(read('projects/gtm-ai-toolkit/index.html')), /browser add-on/i);
