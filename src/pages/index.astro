@@ -18,10 +18,14 @@ const themes = [
 ];
 
 const stack = [
-  ['Languages', 'JavaScript (Node.js), TypeScript'],
-  ['Protocols', 'Model Context Protocol (MCP), REST, Server-Sent Events'],
-  ['Libraries', 'Playwright, Express, Vitest, Zod, googleapis'],
-  ['Platforms', 'Google Tag Manager API v2, Google Analytics 4, Claude Code, Custom Agent OS'],
+  ['Languages', 'JavaScript (Node.js), TypeScript, HTML, CSS'],
+  ['Protocols', 'Model Context Protocol (MCP), REST and JSON APIs, Server-Sent Events'],
+  ['Libraries', 'Model Context Protocol SDK, Playwright, Express, Vitest, Zod, googleapis'],
+  ['Platforms', 'Google Tag Manager (API v2), Google Analytics 4, Google Cloud'],
+  ['Consent and privacy', 'Consent Mode, Transparency and Consent Framework (TCF), Content Security Policy (CSP), confidential computing'],
+  ['AI and agents', 'Claude Code, Custom Agent OS, isolated virtual machines for autonomous agents'],
+  ['Crawling and testing', 'Firecrawl, Screaming Frog SEO Spider, headless Chromium'],
+  ['Operations', 'GitHub Actions, pm2, nginx'],
   ['This site', 'Astro, static, no tracking, built with the Custom Agent OS and deployed with GitHub Actions'],
 ];
 ---
@@ -33,7 +37,7 @@ const stack = [
       Built with AI coding agents
     </span>
     <h1>AI Tools for <span class="accent">Digital Analytics</span></h1>
-    <p class="hero-sub">Tools I designed for measurement and agent workflows. I'm an analytics consultant, not a software developer: I define and specify, AI agents write the code, and I review, test and decide.</p>
+    <p class="hero-sub">Tools, workflows and systems I designed for measurement and AI agents. I'm an analytics consultant, not a software developer: I define and specify, AI agents write the code, and I review, test and decide.</p>
   </Hero>
 
   <Section id="cases" label="Case studies" title="Selected work.">
@@ -52,7 +56,6 @@ const stack = [
         description="Lets Claude Code read, explain, audit and edit GTM containers through 31 tools, with write access limited to development containers."
         badge="MCP server · MVP"
         tone="copper"
-        dot="warning"
         href={url('/projects/gtm-ai-toolkit/')}
       />
       <ProjectCard
@@ -61,7 +64,6 @@ const stack = [
         description="Lets client developers validate their own dataLayer implementation against the tracking spec, with automated browser tests and live results."
         badge="Web app · v1.1"
         tone="violet"
-        dot="warning"
         href={url('/projects/datalayer-spec-validator/')}
       />
       <ProjectCard
@@ -70,16 +72,7 @@ const stack = [
         description="68 checks in 11 categories for GA4 property configuration, with results exported as a Markdown audit log to the project repository."
         badge="Web app · In development"
         tone="sono"
-        dot="warning"
         href={url('/projects/ga4-property-auditor/')}
-      />
-      <ProjectCard
-        name="Custom Agent OS"
-        subtitle="Personal multi-agent system"
-        description="A personal multi-agent system: a team of AI agents working under my rules and approvals. This website was built with it."
-        badge="Agent system · In production (personal use)"
-        tone="sky"
-        href={url('/projects/custom-agent-os/')}
       />
       <ProjectCard
         name="SVG Dashboard Charts"
@@ -88,6 +81,14 @@ const stack = [
         badge="Demo"
         tone="crimson"
         href={url('/projects/svg-dashboard-charts/')}
+      />
+      <ProjectCard
+        name="Custom Agent OS"
+        subtitle="Personal multi-agent system"
+        description="A personal multi-agent system: a team of AI agents working under my rules and approvals. This website was built with it."
+        badge="Agent system · In production (personal use)"
+        tone="sky"
+        href={url('/projects/custom-agent-os/')}
       />
     </div>
   </Section>

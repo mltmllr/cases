@@ -1,8 +1,7 @@
 ---
 /**
  * Case card on the home page, colour-coded per case (`tone`): top trace, badge,
- * subtitle and button in the case colour. `dot: 'warning'` shows the orange
- * in-development dot, otherwise the dot takes the case colour.
+ * subtitle, button and status dot in the case colour.
  */
 import type { Tone } from '../config/site';
 
@@ -12,16 +11,15 @@ interface Props {
   description?: string;
   badge: string;
   tone: Tone;
-  dot?: 'warning' | 'tone';
   wide?: boolean;
   href: string;
 }
-const { name, subtitle, description, badge, tone, dot = 'tone', wide = false, href } = Astro.props;
+const { name, subtitle, description, badge, tone, wide = false, href } = Astro.props;
 ---
 
 <article class:list={['project-card is-live t-card', `tone-${tone}`, { 'project-card-wide': wide }]}>
   <span class="au-badge t-badge">
-    <span class:list={['au-status-dot', dot === 'warning' ? 'au-status-dot-warning' : 't-dot']} style="width:6px;height:6px;margin-right:6px;"></span>
+    <span class="au-status-dot t-dot" style="width:6px;height:6px;margin-right:6px;"></span>
     {badge}
   </span>
   <h3 class="project-name">{name}</h3>

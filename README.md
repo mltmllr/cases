@@ -1,6 +1,6 @@
 # AI Case Studies — Malte Möller
 
-Static Astro site with six colour-coded case studies: AI-Assisted Consent & Tracking Audits, GTM AI Toolkit, DataLayer Spec Validator, GA4 Property Auditor, Custom Agent OS and SVG Dashboard Charts. All tools, the audit workflow and this site were built with AI coding agents. Dark circuit-board design with a fading dot grid, self-hosted fonts, **no tracking**, no cookies, no third-party resources. Not indexed (`noindex, nofollow`), shared for job applications.
+Static Astro site with six colour-coded case studies: AI-Assisted Consent & Tracking Audits, GTM AI Toolkit, DataLayer Spec Validator, GA4 Property Auditor, SVG Dashboard Charts and Custom Agent OS. All tools, the audit workflow and this site were built with AI coding agents. Dark circuit-board design with a fading dot grid, self-hosted fonts, **no tracking**, no cookies, no third-party resources. Not indexed (`noindex, nofollow`), shared for job applications.
 
 - Repository: <https://github.com/mltmllr/cases>
 - Live URL: <https://mltmllr.github.io/cases/> (GitHub Pages, `noindex`)
@@ -29,8 +29,8 @@ CI order: `npm run build && npm test && npm run check:links -- dist`.
 | GTM AI Toolkit | `/cases/projects/gtm-ai-toolkit/` | copper |
 | DataLayer Spec Validator | `/cases/projects/datalayer-spec-validator/` | violet |
 | GA4 Property Auditor | `/cases/projects/ga4-property-auditor/` | green |
-| Custom Agent OS | `/cases/projects/custom-agent-os/` | sky |
 | SVG Dashboard Charts | `/cases/projects/svg-dashboard-charts/` | crimson |
+| Custom Agent OS | `/cases/projects/custom-agent-os/` | sky |
 
 ## Structure
 
