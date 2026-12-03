@@ -475,7 +475,7 @@
         { name: 'client-analytics',       start: 5,  end: 28, obj: 'crimson' },
         { name: 'analytics-service',    start: 18, end: 30, obj: 'crimson' },
         { name: 'website-mapper',       start: 8,  end: 14, obj: 'crimson' },
-        { name: 'radiovideo',           start: 0,  end: 30, obj: 'copper' },
+        { name: 'streaming-mvp',        start: 0,  end: 30, obj: 'copper' },
         { name: 'ai-audio-mastering',   start: 10, end: 20, obj: 'copper' },
         { name: 'brand-forge',          start: 12, end: 18, obj: 'copper' },
         { name: 'top-management',       start: 0,  end: 30, obj: 'steel' },
@@ -1315,7 +1315,7 @@
       const repos = [
         { name: 'dev-sandbox',    passed: 85,  failed: 3,  skipped: 7  },
         { name: 'gtm-toolkit',    passed: 72,  failed: 5,  skipped: 4  },
-        { name: 'radiovideo',     passed: 49,  failed: 2,  skipped: 12 },
+        { name: 'streaming-mvp',  passed: 49,  failed: 2,  skipped: 12 },
         { name: 'audio-master',   passed: 49,  failed: 0,  skipped: 3  },
         { name: 'analytics-svc',  passed: 38,  failed: 1,  skipped: 6  },
         { name: 'skill-uni',      passed: 28,  failed: 0,  skipped: 2  },
