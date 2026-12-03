@@ -228,8 +228,7 @@
 .metric-card-value.au-text-copper { color: var(--au-copper-300); }
 .metric-card-value.au-text-steel { color: var(--au-steel-300); }
 
-/* Donut: the "repos" caption and the legend counts are set to the tertiary text colour in
-   charts.js (about 2.2:1 on the tile). Use the secondary colour (about 4.8:1, WCAG AA).
-   !important is needed because the legend counts carry an inline style. */
-#donutChart svg text[fill="var(--au-text-tertiary)"] { fill: var(--au-text-secondary); }
-.donut-legend-item span span { color: var(--au-text-secondary) !important; }
+/* Readable chart text: charts.js draws axis labels, legends and captions in the tertiary
+   text colour (#4a5568, about 2.2:1 on the tile background). Inside chart tiles, map it to
+   the secondary colour (#7e8a9f, about 4.8:1, WCAG AA). */
+.chart-container { --au-text-tertiary: var(--au-text-secondary); }
