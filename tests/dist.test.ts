@@ -40,7 +40,7 @@ test('Home: hero, AI transparency, six colour-coded case cards in order', { skip
   const badges = [...main(html).matchAll(/<article class="project-card[\s\S]*?<span class="au-badge[^>]*>[\s\S]*?<\/span>\s*([^<]+?)\s*<\/span>/g)].map((m) => m[1].replace(/&middot;/g, '·'));
   assert.deepEqual(badges, ['Agent workflow · Used in client projects', 'MCP server · MVP', 'Web app · v1.1', 'Web app · In development', 'Agent system · In production (personal use)', 'Demo']);
   assert.match(html, /Consent and tracking audits at scale/);
-  assert.match(html, /across entire web estates and delivers findings as ready-to-work developer tickets/);
+  assert.match(html, /tracking implementations and delivers its findings as ready-to-work developer tickets in an on-brand report\./);
   assert.match(html, /Personal multi-agent system/);
   assert.match(html, /A personal multi-agent system: a team of AI agents working under my rules and approvals\. This website was built with it\./);
   assert.match(html, /with results exported as a Markdown audit log to the project repository/);
@@ -120,21 +120,23 @@ test('Tool cases: all sections present', { skip }, () => {
   for (let i = 0; i < order.length - 1; i++) assert.match(main(read(`projects/${order[i]}/index.html`)), new RegExp(`href="${esc(B)}/projects/${order[i + 1]}/"[^>]*>Next:`), `${order[i]} next`);
 });
 
-test('Consent & Tracking Audits case: all sections, rose tone, wording from the draft', { skip }, () => {
+test('Consent & Tracking Audits case: all sections, rose tone, final text from the 2026-12-03 briefing', { skip }, () => {
   const html = read('projects/consent-tracking-audits/index.html');
   assert.match(html, /<body class="site-dots dots-b tone-rose">/);
   assert.match(html, /<h1>AI-Assisted Consent &amp; Tracking <span[^>]*>Audits<\/span><\/h1>/);
   assert.match(html, /Agent workflow (&middot;|·) Used in client projects/);
   assert.match(html, /<meta name="robots" content="noindex, nofollow"/);
+  assert.match(html, /<meta name="description" content="[^"]*embedded in an on-brand report\./);
   const m = main(html);
-  for (const id of ['problem', 'approach', 'decisions', 'results', 'takeaway']) assert.match(m, new RegExp(`id="${id}"`), id);
+  for (const id of ['problem', 'approach', 'decisions', 'results', 'takeaways']) assert.match(m, new RegExp(`id="${id}"`), id);
   assert.equal((m.match(/class="flow-step/g) ?? []).length, 4);
   for (const t of ['Inventory', 'Design system', 'Audit', 'Handover']) assert.match(m, new RegExp(`<span class="flow-k">${t}</span>`));
-  for (const t of ['Manual classification, together with the client', 'Findings as tickets and briefings', 'Design system first', 'Isolated VM, read-only access', 'Iterate first, then codify']) assert.match(m, new RegExp(t));
-  assert.match(m, /at least 30× faster than a manual one/);
-  assert.match(m, /tourism industry/);
-  assert.match(m, /etracker/);
-  assert.match(m, /The agent is the easy part\./);
+  for (const t of ['Classifying CMSs and web applications', 'Findings as tickets and briefings', 'Design system first', 'Isolated VM, read-only access', 'Iterate first, then codify']) assert.match(m, new RegExp(t));
+  for (const t of [/aren’t always visible right away/, /Firecrawl or Screaming Frog SEO Spider/, /Content Security Policy \(CSP\) header/, /Transparency and Consent Framework \(TCF\) string/, /users’ consent choices were not reliably respected/, /standard across all projects and analyses/, /affiliate provider’s tracking configuration/, /For example, multiple implementations of etracker/, /at least 30× faster than a manual one/, /less error-prone/]) assert.match(m, t);
+  const take = m.slice(m.indexOf('id="takeaways"'));
+  assert.equal((take.slice(0, take.indexOf('</section>')).match(/class="au-card[^"]*feature-item"/g) ?? []).length, 4, 'four takeaways');
+  // nothing left from the earlier draft
+  for (const t of [/are invisible\./, /Manual classification, together with the client/, /a work order, not an archive/, /right from the start/, /results that actually get fixed/, /together with the client\./]) assert.doesNotMatch(m, t);
   assert.match(m, new RegExp(`href="${esc(B)}/projects/gtm-ai-toolkit/"[^>]*>Next:`));
 });
 

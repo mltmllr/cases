@@ -4,44 +4,53 @@ import Hero from '../../components/Hero.astro';
 import Section from '../../components/Section.astro';
 import { nextCase, url } from '../../config/site';
 
-/* Text from the draft case-study-consent-tracking-audits.md, mapped onto the case-page structure.
-   Client work: no client or agency names, nothing added beyond the draft. */
+/* Text from briefing-case-study-consent-update_2026-12-03.md (final text, replaces the earlier draft in full),
+   mapped onto the case-page structure. Client work: no client or agency names, nothing added. */
 const next = nextCase('consent');
 
+const summary = 'An AI agent audits consent behavior and tracking implementations and delivers its findings as ready-to-work tickets for developers, embedded in an on-brand report.';
+
 const steps = [
-  { k: 'Inventory', text: 'For large web estates, a crawl with Screaming Frog SEO Spider plus a manual pre-classification of all websites, CMS environments and web applications, done together with the client.', accent: true },
-  { k: 'Design system', text: 'Derived from the agency’s existing website, so every report is generated on-brand as HTML and PDF.' },
-  { k: 'Audit', text: 'An AI agent (Claude Code) running in an isolated virtual machine checks either consent behavior (cookies and tags before consent, behavior on rejection, Consent Mode signals) or the tracking implementation.' },
-  { k: 'Handover', text: 'Findings are structured and written as tickets or briefings for the responsible developers.', accent: true },
+  { k: 'Inventory', text: 'A crawl of the websites and applications, for example with Firecrawl or Screaming Frog SEO Spider, plus a manual or semi-automated pre-classification of all websites, CMS environments and web applications.', accent: true },
+  { k: 'Design system', text: 'Derived from the agency’s existing website, so every report can be produced on-brand as HTML and PDF.' },
+  { k: 'Audit', text: 'An AI agent (Claude Code) running in an isolated virtual machine checks consent behavior (cookies and tags before consent, behavior on rejection, Consent Mode signals) and/or the tracking implementation.' },
+  { k: 'Handover', text: 'Findings are structured and written as tickets or briefings for the responsible developers, embedded in an on-brand HTML document or PDF.', accent: true },
 ];
 
 const decisions = [
-  { title: 'Manual classification, together with the client', text: 'On a shared domain, you can’t tell from the outside which system and which team sit behind which section. No crawler can know that.' },
-  { title: 'Findings as tickets and briefings', text: 'Every finding is written so the responsible team can act on it directly. The report is a work order, not an archive.' },
+  { title: 'Classifying CMSs and web applications', text: 'On a shared domain, you can’t tell from the outside which system and which team sit behind which section. No crawler can easily know that.' },
+  { title: 'Findings as tickets and briefings', text: 'Every finding is written so the responsible team can act on it directly.' },
   { title: 'Design system first', text: 'Set up once, every report looks like a finished agency document, with no layout rework.' },
   { title: 'Isolated VM, read-only access', text: 'The agent works autonomously in auto mode, but has no access to production systems and never changes websites or configurations.' },
 ];
 const lastDecision = {
   title: 'Iterate first, then codify',
-  text: 'Design and content went through several review rounds until they were valid. The result was then captured in reusable skills and scripts, so every subsequent audit is right from the start.',
+  text: 'Design and content went through several review rounds until they were valid. The result was then captured in skills and scripts, making every subsequent audit less error-prone.',
 };
 
 const mainResult: [string, string][] = [
-  ['Findings', 'Identifiers were sent to Google without consent, cookies were set before consent, the GTM container snippet was implemented incorrectly, and the consent signals in the TCF string contradicted the consent configuration in GTM.'],
-  ['Impact', 'Google Ads had been optimizing on insufficient data for a long time.'],
+  ['Findings', 'Identifiers were sent to Google without consent, cookies were set before consent, the GTM container snippet was implemented incorrectly, some tracking requests were blocked by the Content Security Policy (CSP) header, and the consent signals in the Transparency and Consent Framework (TCF) string contradicted the consent configuration in GTM.'],
+  ['Impact', 'Google Analytics data was incomplete or distorted, Google Ads had been optimizing on insufficient data for a long time, and users’ consent choices were not reliably respected.'],
   ['Implementation', 'Findings went to the development teams as tickets and were implemented step by step. By my own estimate, the audit was at least 30× faster than a manual one.'],
 ];
 
 const moreResults = [
   { title: 'Tracking debugging, insurance quote calculator', text: 'The agent identified a complex issue with Google Tag Manager’s Preview mode that had previously not been solvable by hand. The result was a briefing for the app developers.' },
-  { title: 'Affiliate tracking debugging', text: 'A misconfigured cookie switch (the logic that decides which channel gets credit for a sale) attributed commissions to the wrong channels. In addition, third-party scripts dynamically loaded as part of the affiliate tracking violated consent.' },
-  { title: 'Further findings', text: 'Multiple implementations of etracker and consent violations by numerous third-party vendors.' },
+  { title: 'Affiliate tracking debugging', text: 'A misconfigured cookie switch (the logic that decides which channel gets credit for a sale) attributed commissions to the wrong channels. In addition, dynamically loaded third-party scripts did not comply with consent requirements and caused malfunctions in the interplay between the website and the affiliate provider’s tracking configuration.' },
+  { title: 'Further findings', text: 'For example, multiple implementations of etracker and consent violations by numerous third-party vendors.' },
+];
+
+const takeaways = [
+  'The agent is the easy part. What makes the difference is the groundwork and the iterations until the result is valid. If you know which section belongs to which team and what counts as a finding, you get results that genuinely need fixing.',
+  'Not every finding from such an audit is valid. Manual review is essential.',
+  'Applied properly, these tools deliver a remarkable gain in efficiency, quality and depth of analysis.',
+  'The initial effort can still be relatively high. The efficiency gains pay off mainly in subsequent runs, or when later projects can build on the artifacts created along the way.',
 ];
 ---
 
 <Base
   title="AI-Assisted Consent & Tracking Audits"
-  description="AI-Assisted Consent & Tracking Audits: an AI agent audits consent behavior and tracking implementations, and delivers its findings as ready-to-work tickets for developers."
+  description={`AI-Assisted Consent & Tracking Audits: ${summary}`}
   path="/projects/consent-tracking-audits/"
   current="consent"
   tone="rose"
@@ -54,16 +63,16 @@ const moreResults = [
     </span>
     <h1>AI-Assisted Consent &amp; Tracking <span class="accent">Audits</span></h1>
     <h2 class="hero-h2">Consent and tracking audits at scale</h2>
-    <p class="hero-sub">An AI agent audits consent behavior and tracking implementations, and delivers its findings as ready-to-work tickets for developers.</p>
+    <p class="hero-sub">{summary}</p>
     <div class="hero-actions">
       <a href="#approach" class="au-btn au-btn-secondary au-btn-lg">Approach</a>
       <a href="#results" class="au-btn au-btn-secondary au-btn-lg">Results</a>
     </div>
   </Hero>
 
-  <Section id="problem" label="The problem" labelClass="t-text" title="Consent and tracking errors are invisible." narrow>
-    <p class="sect-desc case-text">They hide in requests, cookies and tag configurations, and only surface as wrong numbers: campaigns optimizing on incomplete data, commissions credited to the wrong channel, data flowing without consent.</p>
-    <p class="sect-desc case-text">Finding them means checking the live system, section by section. On domains that combine multiple CMSs and web applications, that is barely feasible by hand, and the result is outdated by the next release.</p>
+  <Section id="problem" label="The problem" labelClass="t-text" title="Consent and tracking errors aren’t always visible right away." narrow>
+    <p class="sect-desc case-text">They hide in requests, cookies and tag configurations, and sometimes only surface as wrong numbers: campaigns optimizing on incomplete data, commissions credited to the wrong channel, data flowing without consent.</p>
+    <p class="sect-desc case-text">Finding them means checking the live system, section by section. In enterprise environments made up of many CMSs and web applications, that is barely feasible by hand, and the result may already be outdated by the next release.</p>
   </Section>
 
   <Section id="approach" label="Approach" labelClass="t-text" title="Approach.">
@@ -104,7 +113,7 @@ const moreResults = [
           <li><span class="k">{k}</span><span class="v">{v}</span></li>
         ))}
       </ul>
-      <p class="result-note">A comparable audit was also carried out in the tourism industry.</p>
+      <p class="result-note">A comparable audit was also carried out in the tourism industry, and the approach increasingly became standard across all projects and analyses.</p>
     </div>
     <div class="grid-3 sect-grid">
       {moreResults.map((r) => (
@@ -116,8 +125,14 @@ const moreResults = [
     </div>
   </Section>
 
-  <Section id="takeaway" label="Takeaway" labelClass="t-text" title="The agent is the easy part." narrow>
-    <p class="sect-desc case-text">What makes the difference is the groundwork and the iterations until the result is valid. If you know which section belongs to which team and what counts as a finding, you get results that actually get fixed.</p>
+  <Section id="takeaways" label="Takeaways" labelClass="t-text" title="Takeaways." void>
+    <div class="grid-2 sect-grid">
+      {takeaways.map((t) => (
+        <div class="au-card t-trace feature-item">
+          <p>{t}</p>
+        </div>
+      ))}
+    </div>
   </Section>
 
   <Section center>
