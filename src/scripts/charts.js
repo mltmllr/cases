@@ -666,7 +666,8 @@
         { name: 'Shell',      value: 2600,  color: C.success },
       ];
 
-      const W = 420, rowH = 36, PAD = { t: 10, r: 20, b: 10, l: 100 };
+      /* Right padding leaves room for the value label after the longest bar. */
+      const W = 420, rowH = 36, PAD = { t: 10, r: 44, b: 10, l: 100 };
       const H = PAD.t + langs.length * rowH + PAD.b;
       const pw = W - PAD.l - PAD.r;
       const svg = makeSVG(W, H, container);
