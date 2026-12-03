@@ -139,7 +139,7 @@ body[class*='tone-'] .site-nav-links a[aria-current='page'] { box-shadow: inset 
 .result-main { margin-top: var(--au-space-12); padding: var(--au-space-8); }
 .result-main .result-scope { font-size: var(--au-text-base); line-height: 1.7; color: var(--site-tile-text); margin: 0; }
 .result-main .result-facts { max-width: none; margin: var(--au-space-6) 0 0; }
-.result-main .result-note { font-size: var(--au-text-sm); color: var(--au-text-tertiary); margin: var(--au-space-6) 0 0; }
+.result-main .result-note { font-size: var(--au-text-sm); color: var(--site-tile-text); margin: var(--au-space-6) 0 0; }
 .result-main + .sect-grid { margin-top: var(--au-space-6); }
 
 /* --- Footer note --- */
@@ -172,3 +172,17 @@ body[class*='tone-'] .site-nav-links a[aria-current='page'] { box-shadow: inset 
   }
   .site-nav-links.open li { height: auto; }
 }
+
+/* --- Result card: labels in the case colour, readable on the tile background --- */
+.result-main .result-facts .k { color: var(--c-300); }
+
+/* --- Case pages: hero circuit lines and footer trace in the page's colour code --- */
+body[class*='tone-'] .hero-circuit .cl-a { stroke: var(--c-400); }
+body[class*='tone-'] .hero-circuit .cl-b { stroke: var(--c-300); }
+body[class*='tone-'] .hero-circuit .cl-c { stroke: var(--c-200); }
+body[class*='tone-'] .hero-circuit .cn-a { fill: var(--c-300); }
+body[class*='tone-'] .hero-circuit .cn-b { fill: var(--c-400); }
+body[class*='tone-'] .site-footer .au-trace-divider {
+  background: linear-gradient(90deg, transparent, rgba(var(--c-rgb), 0.45) 15%, var(--c-400) 50%, rgba(var(--c-rgb), 0.45) 85%, transparent);
+}
+body[class*='tone-'] .footer-confidential { color: var(--c-300); }
