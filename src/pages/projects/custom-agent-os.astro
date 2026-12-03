@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import Section from '../../components/Section.astro';
-import { url } from '../../config/site';
+import { nextCase, url } from '../../config/site';
 
 /* Based on the original project page, renamed to "Custom Agent OS". No CTA, no form. */
 const principles = [
@@ -32,7 +32,7 @@ const capabilities = [
 
 <Base
   title="Custom Agent OS"
-  description="Custom Agent OS, a sovereign agent OS: a team of specialized AI agents that works for you, on accounts you own, under rules you set, with privacy-critical work routed to a confidential, end-to-end encrypted LLM. In production for personal use."
+  description="Custom Agent OS, a personal multi-agent system: a team of specialized AI agents that works for you, on accounts you own, under rules you set, with privacy-critical work routed to a confidential, end-to-end encrypted LLM. In production for personal use."
   path="/projects/custom-agent-os/"
   current="agent-os"
   tone="sky"
@@ -41,10 +41,10 @@ const capabilities = [
     <a href={url('/#cases')} class="hero-back">&larr; All case studies</a>
     <span class="au-badge badge-sky hero-badge">
       <span class="au-status-dot status-dot-sky" style="width:6px;height:6px;margin-right:6px;"></span>
-      In Production &middot; Personal Use
+      Agent system &middot; In production (personal use)
     </span>
     <h1>Custom Agent <span class="accent-sky">OS</span></h1>
-    <h2 class="hero-h2">A Sovereign Agent OS</h2>
+    <h2 class="hero-h2">Personal multi-agent system</h2>
     <p class="hero-sub">
       A team of specialized AI agents that works for you, on accounts you own, under rules you set. Privacy-critical work runs on a confidential, end-to-end encrypted LLM. You stay in charge. The system does the work.
     </p>
@@ -89,6 +89,7 @@ const capabilities = [
 
   <Section center>
     <div class="hero-actions">
+      <a href={url(nextCase('agent-os').path)} class="au-btn au-btn-secondary au-btn-lg">Next: {nextCase('agent-os').label} &rarr;</a>
       <a href={url('/#cases')} class="au-btn au-btn-secondary au-btn-lg">&larr; All case studies</a>
     </div>
   </Section>

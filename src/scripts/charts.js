@@ -10,16 +10,30 @@
 
     /* ── Shared utilities ─────────────────────────────── */
     const C = {
+      /* Design-system colours at full strength (crimson-400, copper-300, rose-400,
+         steel-300, violet and green accents), so the charts stay vivid on the dark ground. */
       crimson: '#e8524e',
-      copper: '#c4593a',
+      copper: '#de7e5c',
       rose: '#d4587a',
-      steel: '#4a7d8c',
+      steel: '#7ea8ba',
+      violet: '#a78bfa',
       success: '#34d399',
       text1: 'var(--au-text-primary)',
       text2: 'var(--au-text-secondary)',
       text3: 'var(--au-text-tertiary)',
       gridLine: 'rgba(255,255,255,0.06)',
       bgOverlay: 'rgba(255,255,255,0.04)',
+    };
+
+    /* One colour per demo agent, taken from the design palette instead of neon tones. */
+    const AGENT = {
+      Kai: '#e8524e',      /* crimson-400 */
+      Atlas: '#34d399',    /* green */
+      Sentinel: '#f09aba', /* rose-300 */
+      Pulse: '#f0b199',    /* copper-200 */
+      Prism: '#a78bfa',    /* violet */
+      Wave: '#7ea8ba',     /* steel-300 */
+      Scout: '#d4d9e2',    /* slate-100 */
     };
 
     function svgEl(tag, attrs, parent) {
@@ -70,7 +84,7 @@
       const container = document.getElementById('commitBarChart');
       if (!container) return;
 
-      const W = 900, H = 260, PAD = { t: 20, r: 20, b: 40, l: 40 };
+      const W = 900, H = 270, PAD = { t: 34, r: 20, b: 34, l: 40 };
       const pw = W - PAD.l - PAD.r, ph = H - PAD.t - PAD.b;
       const svg = makeSVG(W, H, container);
       const defs = svgEl('defs', {}, svg);
@@ -78,8 +92,8 @@
       /* Gradients for each objective color */
       ['crimson', 'copper', 'steel'].forEach(name => {
         const grad = svgEl('linearGradient', { id: 'bg-' + name, x1: '0', y1: '0', x2: '0', y2: '1' }, defs);
-        svgEl('stop', { offset: '0%', 'stop-color': C[name], 'stop-opacity': '0.95' }, grad);
-        svgEl('stop', { offset: '100%', 'stop-color': C[name], 'stop-opacity': '0.45' }, grad);
+        svgEl('stop', { offset: '0%', 'stop-color': C[name], 'stop-opacity': '1' }, grad);
+        svgEl('stop', { offset: '100%', 'stop-color': C[name], 'stop-opacity': '0.7' }, grad);
       });
 
       /* Generate 30 days of data */
@@ -114,7 +128,7 @@
         const barH = 0; // start at 0, animate in
         const y = PAD.t + ph;
 
-        const g = svgEl('g', { class: 'commit-bar', opacity: '0.8' }, svg);
+        const g = svgEl('g', { class: 'commit-bar', opacity: '0.95' }, svg);
         g.dataset.idx = i;
 
         const rect = svgEl('rect', {
@@ -138,7 +152,7 @@
       });
 
       /* Legend */
-      const lg = svgEl('g', { transform: `translate(${W - PAD.r - 240}, ${H - 8})` }, svg);
+      const lg = svgEl('g', { transform: `translate(${W - PAD.r - 270}, 14)` }, svg);
       [['Analytics', 'crimson'], ['Streaming', 'copper'], ['Infrastructure', 'steel']].forEach(([label, col], i) => {
         svgEl('rect', { x: i * 88, y: -8, width: 10, height: 10, rx: '2', fill: C[col] }, lg);
         svgEl('text', { x: i * 88 + 14, y: 0, fill: C.text3, 'font-size': '9', 'font-family': 'var(--au-font-mono)' }, lg).textContent = label;
@@ -170,8 +184,8 @@
 
       /* Gradient fill */
       const grad = svgEl('linearGradient', { id: 'areaGrad', x1: '0', y1: '0', x2: '0', y2: '1' }, defs);
-      svgEl('stop', { offset: '0%', 'stop-color': C.crimson, 'stop-opacity': '0.35' }, grad);
-      svgEl('stop', { offset: '60%', 'stop-color': C.crimson, 'stop-opacity': '0.08' }, grad);
+      svgEl('stop', { offset: '0%', 'stop-color': C.crimson, 'stop-opacity': '0.5' }, grad);
+      svgEl('stop', { offset: '60%', 'stop-color': C.crimson, 'stop-opacity': '0.14' }, grad);
       svgEl('stop', { offset: '100%', 'stop-color': C.crimson, 'stop-opacity': '0' }, grad);
 
       /* Glow filter */
@@ -259,7 +273,7 @@
         lineEl.style.transition = 'stroke-dashoffset 1.8s cubic-bezier(0.16,1,0.3,1)';
         lineEl.setAttribute('stroke-dashoffset', '0');
         svg.querySelectorAll('.area-dot').forEach((dot, i) => {
-          setTimeout(() => dot.setAttribute('opacity', '0.9'), 400 + i * 80);
+          setTimeout(() => dot.setAttribute('opacity', '1'), 400 + i * 80);
         });
       });
     })();
@@ -296,7 +310,7 @@
           'stroke-dasharray': `${dash} ${circ - dash}`,
           'stroke-dashoffset': -offset,
           'stroke-linecap': 'butt',
-          class: 'donut-segment', opacity: '0.85',
+          class: 'donut-segment', opacity: '1',
           transform: `rotate(-90 ${cx} ${cy})`
         }, svg);
         /* For animation: start fully hidden */
@@ -349,13 +363,13 @@
       const svg = makeSVG(W, H, container);
 
       const agents = [
-        { name: 'Kai',      color: '#00f0ff', base: 18 },
-        { name: 'Atlas',    color: '#33ff99', base: 14 },
-        { name: 'Sentinel', color: '#ff3366', base: 10 },
-        { name: 'Pulse',    color: '#ff9933', base: 22 },
-        { name: 'Prism',    color: '#b366ff', base: 12 },
-        { name: 'Wave',     color: '#00ccaa', base: 8  },
-        { name: 'Scout',    color: '#ffcc00', base: 16 },
+        { name: 'Kai',      color: AGENT.Kai, base: 18 },
+        { name: 'Atlas',    color: AGENT.Atlas, base: 14 },
+        { name: 'Sentinel', color: AGENT.Sentinel, base: 10 },
+        { name: 'Pulse',    color: AGENT.Pulse, base: 22 },
+        { name: 'Prism',    color: AGENT.Prism, base: 12 },
+        { name: 'Wave',     color: AGENT.Wave, base: 8  },
+        { name: 'Scout',    color: AGENT.Scout, base: 16 },
       ];
 
       /* Generate 30 data points per agent */
@@ -388,9 +402,9 @@
           return `${x},${y}`;
         }).join(' ');
         const line = svgEl('polyline', {
-          points: pts, fill: 'none', stroke: a.color, 'stroke-width': '1.8',
+          points: pts, fill: 'none', stroke: a.color, 'stroke-width': '2',
           'stroke-linecap': 'round', 'stroke-linejoin': 'round',
-          class: 'trend-line', opacity: '0.45',
+          class: 'trend-line', opacity: '0.9',
           'data-agent': a.name
         }, svg);
 
@@ -482,8 +496,8 @@
       /* Bar gradients */
       ['crimson', 'copper', 'steel'].forEach(name => {
         const grad = svgEl('linearGradient', { id: 'gantt-' + name, x1: '0', y1: '0', x2: '1', y2: '0' }, defs);
-        svgEl('stop', { offset: '0%', 'stop-color': C[name], 'stop-opacity': '0.8' }, grad);
-        svgEl('stop', { offset: '100%', 'stop-color': C[name], 'stop-opacity': '0.5' }, grad);
+        svgEl('stop', { offset: '0%', 'stop-color': C[name], 'stop-opacity': '1' }, grad);
+        svgEl('stop', { offset: '100%', 'stop-color': C[name], 'stop-opacity': '0.72' }, grad);
       });
 
       /* Grid: vertical lines for every 5 days */
@@ -515,7 +529,7 @@
         const barW = ((p.end - p.start) / 30) * pw;
         const bar = svgEl('rect', {
           x: barX, y: y + 5, width: 0, height: rowH - 10, rx: '4',
-          fill: `url(#gantt-${p.obj})`, class: 'gantt-bar', opacity: '0.85'
+          fill: `url(#gantt-${p.obj})`, class: 'gantt-bar', opacity: '0.95'
         }, svg);
         bar.dataset.targetW = barW;
 
@@ -550,8 +564,8 @@
 
       /* Gradient fill for the data polygon */
       const grad = svgEl('linearGradient', { id: 'radarFill', x1: '0', y1: '0', x2: '0', y2: '1' }, defs);
-      svgEl('stop', { offset: '0%', 'stop-color': C.crimson, 'stop-opacity': '0.35' }, grad);
-      svgEl('stop', { offset: '100%', 'stop-color': C.steel, 'stop-opacity': '0.15' }, grad);
+      svgEl('stop', { offset: '0%', 'stop-color': C.crimson, 'stop-opacity': '0.55' }, grad);
+      svgEl('stop', { offset: '100%', 'stop-color': C.steel, 'stop-opacity': '0.3' }, grad);
 
       /* Glow */
       const glow = svgEl('filter', { id: 'radarGlow' }, defs);
@@ -644,11 +658,11 @@
       if (!container) return;
 
       const langs = [
-        { name: 'JavaScript', value: 18400, color: '#f0db4f' },
-        { name: 'Python',     value: 12300, color: '#3776ab' },
+        { name: 'JavaScript', value: 18400, color: C.crimson },
+        { name: 'Python',     value: 12300, color: C.steel },
         { name: 'CSS',        value: 8200,  color: C.rose },
         { name: 'HTML',       value: 6800,  color: C.copper },
-        { name: 'TypeScript', value: 5100,  color: '#3178c6' },
+        { name: 'TypeScript', value: 5100,  color: C.violet },
         { name: 'Shell',      value: 2600,  color: C.success },
       ];
 
@@ -677,7 +691,7 @@
         const barW = (lang.value / maxVal) * pw;
         const bar = svgEl('rect', {
           x: PAD.l, y: y + 8, width: 0, height: rowH - 16, rx: '4',
-          fill: lang.color, class: 'stack-segment', opacity: '0.8'
+          fill: lang.color, class: 'stack-segment', opacity: '1'
         }, svg);
         bar.dataset.targetW = barW;
 
@@ -768,10 +782,10 @@
 
       const colorScale = [
         'rgba(255,255,255,0.04)',    // 0: no activity
-        'rgba(232,82,78,0.2)',       // 1: low
-        'rgba(232,82,78,0.4)',       // 2: medium
-        'rgba(232,82,78,0.65)',      // 3: high
-        'rgba(232,82,78,0.9)',       // 4: very high
+        'rgba(232,82,78,0.32)',      // 1: low
+        'rgba(232,82,78,0.56)',      // 2: medium
+        'rgba(232,82,78,0.8)',       // 3: high
+        'rgba(232,82,78,1)',         // 4: very high
       ];
       const levelLabels = ['No commits', '1-3 commits', '4-8 commits', '9-15 commits', '16+ commits'];
 
@@ -881,7 +895,7 @@
         a.hours.forEach((val, h) => {
           const x = PAD.l + h * (cellW + gap);
           const intensity = maxVal > 0 ? val / maxVal : 0;
-          const alpha = 0.05 + intensity * 0.85;
+          const alpha = 0.08 + intensity * 0.92;
           const cell = svgEl('rect', {
             x, y, width: cellW, height: cellH, rx: '3',
             fill: `rgba(232,82,78,${alpha.toFixed(2)})`,
@@ -986,10 +1000,10 @@
           if (count === 0) continue;
           const intensity = count / maxBin;
           /* Blend from steel (low) to crimson (high) */
-          const r = Math.round(74 + (232 - 74) * intensity);
-          const g = Math.round(125 + (82 - 125) * intensity);
-          const b = Math.round(140 + (78 - 140) * intensity);
-          const alpha = 0.25 + intensity * 0.65;
+          const r = Math.round(126 + (232 - 126) * intensity);
+          const g = Math.round(168 + (82 - 168) * intensity);
+          const b = Math.round(186 + (78 - 186) * intensity);
+          const alpha = 0.45 + intensity * 0.55;
           const x = PAD.l + col * cellW;
           const y = PAD.t + row * cellH;
 
@@ -1030,13 +1044,13 @@
       if (!container) return;
 
       const agents = [
-        { name: 'Kai',      color: '#00f0ff' },
-        { name: 'Pulse',    color: '#ff9933' },
-        { name: 'Scout',    color: '#ffcc00' },
-        { name: 'Atlas',    color: '#33ff99' },
-        { name: 'Sentinel', color: '#ff3366' },
-        { name: 'Prism',    color: '#b366ff' },
-        { name: 'Wave',     color: '#00ccaa' },
+        { name: 'Kai',      color: AGENT.Kai },
+        { name: 'Pulse',    color: AGENT.Pulse },
+        { name: 'Scout',    color: AGENT.Scout },
+        { name: 'Atlas',    color: AGENT.Atlas },
+        { name: 'Sentinel', color: AGENT.Sentinel },
+        { name: 'Prism',    color: AGENT.Prism },
+        { name: 'Wave',     color: AGENT.Wave },
       ];
 
       const weeks = 52, bandH = 32, gap = 4;
@@ -1087,7 +1101,7 @@
         }, svg);
 
         /* 3 stacked bands with increasing opacity */
-        [0.2, 0.45, 0.75].forEach((opacity, bandIdx) => {
+        [0.35, 0.65, 1].forEach((opacity, bandIdx) => {
           const barW = pw / weeks;
           for (let w = 0; w < weeks; w++) {
             const val = a.data[w];
@@ -1191,7 +1205,7 @@
         svg.querySelectorAll('.barcode-line').forEach(line => {
           setTimeout(() => {
             line.style.transition = 'opacity 0.15s';
-            line.setAttribute('opacity', '0.55');
+            line.setAttribute('opacity', '0.85');
           }, parseInt(line.dataset.delay));
         });
       });
@@ -1263,7 +1277,7 @@
         const bodyH = Math.max(2, Math.abs(yScale(c.open) - yScale(c.close)));
         svgEl('rect', {
           x, y: bodyTop, width: candleW, height: bodyH, rx: '1.5',
-          fill: color, opacity: '0.85'
+          fill: color, opacity: '0.95'
         }, g);
 
         /* Day labels (every 5th) */
@@ -1284,7 +1298,7 @@
         svg.querySelectorAll('.candle-group').forEach((g, i) => {
           setTimeout(() => {
             g.style.transition = 'opacity 0.3s';
-            g.setAttribute('opacity', '0.85');
+            g.setAttribute('opacity', '1');
           }, i * 30);
         });
       });
@@ -1316,7 +1330,7 @@
       const categories = [
         { key: 'passed',  label: 'Passed',  color: C.success },
         { key: 'failed',  label: 'Failed',  color: C.crimson },
-        { key: 'skipped', label: 'Skipped', color: 'rgba(255,255,255,0.2)' },
+        { key: 'skipped', label: 'Skipped', color: '#7e8a9f' },
       ];
 
       const rowH = 50, barH = 11, barGap = 2;
@@ -1359,7 +1373,7 @@
           /* Bar */
           const bar = svgEl('rect', {
             x: PAD.l, y, width: 0, height: barH, rx: '3',
-            fill: cat.color, class: 'sgroup-bar', opacity: '0.75'
+            fill: cat.color, class: 'sgroup-bar', opacity: '0.95'
           }, svg);
           bar.dataset.targetW = barW;
           bar.dataset.delay = (ri * 60 + ci * 20).toString();
@@ -1401,13 +1415,13 @@
       if (!container) return;
 
       const agents = [
-        { name: 'Kai',      color: '#00f0ff' },
-        { name: 'Scout',    color: '#ffcc00' },
-        { name: 'Atlas',    color: '#33ff99' },
-        { name: 'Pulse',    color: '#ff9933' },
-        { name: 'Sentinel', color: '#ff3366' },
-        { name: 'Prism',    color: '#b366ff' },
-        { name: 'Wave',     color: '#00ccaa' },
+        { name: 'Kai',      color: AGENT.Kai },
+        { name: 'Scout',    color: AGENT.Scout },
+        { name: 'Atlas',    color: AGENT.Atlas },
+        { name: 'Pulse',    color: AGENT.Pulse },
+        { name: 'Sentinel', color: AGENT.Sentinel },
+        { name: 'Prism',    color: AGENT.Prism },
+        { name: 'Wave',     color: AGENT.Wave },
       ];
 
       /* Collaboration edges: [from, to, intensity(1-10)] */
@@ -1517,7 +1531,7 @@
         svg.querySelectorAll('.arc-path').forEach(arc => {
           setTimeout(() => {
             arc.style.transition = 'opacity 0.5s';
-            arc.setAttribute('opacity', '0.45');
+            arc.setAttribute('opacity', '0.75');
           }, 300 + parseInt(arc.dataset.delay));
         });
       });

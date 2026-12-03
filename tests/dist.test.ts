@@ -22,19 +22,45 @@ const casePages = ['gtm-ai-toolkit', 'datalayer-spec-validator', 'ga4-property-a
 const B = target.base;
 const esc = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-test('Home: AI transparency, five colour-coded case cards in order', { skip }, () => {
+const order = ['consent-tracking-audits', ...casePages, 'svg-dashboard-charts', 'custom-agent-os'];
+
+test('Home: hero, AI transparency, six colour-coded case cards in order', { skip }, () => {
   const html = read('index.html');
-  assert.match(html, /Analytics Engineering/);
-  assert.match(html, /AI Case Studies by Malte Möller/);
-  assert.match(html, /<strong>Please note:<\/strong> I am not a software developer by training/);
+  assert.match(html, /<h1>AI Tools for <span class="accent">Digital Analytics<\/span><\/h1>/);
+  assert.match(html, /Tools, workflows and systems I designed for measurement and AI agents\. I'm an analytics consultant, not a software developer: I define and specify, AI agents write the code, and I review, test and decide\./);
+  assert.doesNotMatch(html, /AI Case Studies by Malte Möller|hero-credit/);
+  assert.match(html, /Built with AI coding agents/);
   assert.doesNotMatch(html, /Development portfolio/i);
   assert.match(html, /id="how-built"/);
-  assert.match(html, /Custom Agentic OS/);
+  assert.match(html, /tracking and consent implementations at scale/);
   const cards = [...main(html).matchAll(/<article class="project-card[\s\S]*?<h3 class="project-name">([^<]+)<\/h3>/g)].map((m) => m[1]);
-  assert.deepEqual(cards, ['GTM AI Toolkit', 'DataLayer Spec Validator', 'GA4 Property Auditor', 'SVG Dashboard Charts', 'Custom Agent OS']);
+  assert.deepEqual(cards, ['AI-Assisted Consent &amp; Tracking Audits', 'GTM AI Toolkit', 'DataLayer Spec Validator', 'GA4 Property Auditor', 'SVG Dashboard Charts', 'Custom Agent OS']);
   const tones = [...main(html).matchAll(/<article class="project-card[^"]*tone-([a-z]+)/g)].map((m) => m[1]);
-  assert.deepEqual(tones, ['copper', 'violet', 'sono', 'crimson', 'sky']);
-  for (const p of [...casePages, 'svg-dashboard-charts', 'custom-agent-os']) assert.match(html, new RegExp(`href="${esc(B)}/projects/${p}/"`));
+  assert.deepEqual(tones, ['rose', 'copper', 'violet', 'sono', 'crimson', 'sky']);
+  assert.equal((main(html).match(/<article class="project-card[\s\S]*?<span class="au-status-dot t-dot"/g) ?? []).length, 6, 'all card dots in the case colour');
+  assert.doesNotMatch(html, /au-status-dot-warning/);
+  for (const t of ['Model Context Protocol SDK', 'Google Cloud', 'Transparency and Consent Framework \\(TCF\\)', 'Firecrawl, Screaming Frog SEO Spider, headless Chromium', 'GitHub Actions, pm2, nginx']) assert.match(main(html), new RegExp(t), `stack: ${t}`);
+  const badges = [...main(html).matchAll(/<article class="project-card[\s\S]*?<span class="au-badge[^>]*>[\s\S]*?<\/span>\s*([^<]+?)\s*<\/span>/g)].map((m) => m[1].replace(/&middot;/g, '·'));
+  assert.deepEqual(badges, ['Agent workflow · Used in client projects', 'MCP server · MVP', 'Web app · v1.1', 'Web app · In development', 'Demo', 'Agent system · In production (personal use)']);
+  assert.match(html, /Consent and tracking audits at scale/);
+  assert.match(html, /tracking implementations and delivers its findings as ready-to-work developer tickets in an on-brand report\./);
+  assert.match(html, /Personal multi-agent system/);
+  assert.match(html, /A personal multi-agent system: a team of AI agents working under my rules and approvals\. This website was built with it\./);
+  assert.match(html, /with results exported as a Markdown audit log to the project repository/);
+  for (const p of order) assert.match(html, new RegExp(`href="${esc(B)}/projects/${p}/"`));
+});
+
+test('Menu and footer list the cases in the new order; no case count, no old names', { skip }, () => {
+  const labels = ['AI-Assisted Consent &amp; Tracking Audits', 'GTM AI Toolkit', 'DataLayer Spec Validator', 'GA4 Property Auditor', 'SVG Dashboard Charts', 'Custom Agent OS'];
+  for (const f of walk(dist).filter((f) => f.endsWith('.html'))) {
+    const h = readFileSync(f, 'utf8');
+    const nav = h.slice(h.indexOf('<ul class="site-nav-links"'), h.indexOf('</ul>', h.indexOf('<ul class="site-nav-links"')));
+    assert.deepEqual([...nav.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map((m) => m[1]).slice(1), labels, `${path.relative(dist, f)} menu`);
+    const foot = h.slice(h.indexOf('<ul class="footer-links"'), h.indexOf('</ul>', h.indexOf('<ul class="footer-links"')));
+    assert.deepEqual([...foot.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map((m) => m[1]), labels, `${path.relative(dist, f)} footer`);
+    assert.doesNotMatch(h, /\b(five|six|seven|four|three|[3-7]) case studies/i, path.relative(dist, f));
+    assert.doesNotMatch(h, /Custom Agentic OS|Sovereign Agent OS|In Production · Personal Use|In Production &middot; Personal Use/, path.relative(dist, f));
+  }
 });
 
 test('No agentUnit name anywhere on the site', { skip }, () => {
@@ -44,10 +70,11 @@ test('No agentUnit name anywhere on the site', { skip }, () => {
   assert.ok(!existsSync(path.join(dist, 'projects', 'agentunit-os')));
 });
 
-test('Footer: confidential note on every page', { skip }, () => {
+test('Footer: not-indexed note on every page', { skip }, () => {
   for (const f of walk(dist).filter((f) => f.endsWith('.html'))) {
     const h = readFileSync(f, 'utf8');
-    assert.match(h, /Confidential &middot; Non-public|Confidential · Non-public/, path.relative(dist, f));
+    assert.match(h, /Not indexed (&middot;|·) Shared for job applications/, path.relative(dist, f));
+    assert.doesNotMatch(h, /Confidential (&middot;|·) Non-public|For application purposes only/, path.relative(dist, f));
     assert.match(h, /AI Case Studies (&middot;|·) Built with AI coding agents/, path.relative(dist, f));
   }
 });
@@ -61,7 +88,8 @@ test('Dot background as on the case pages (dots-b) on every page', { skip }, () 
 test('Custom Agent OS case: renamed, in production, confidential LLM, built this site', { skip }, () => {
   const html = read('projects/custom-agent-os/index.html');
   assert.match(html, /<h1>Custom Agent <span[^>]*>OS<\/span><\/h1>/);
-  assert.match(html, /In Production &middot; Personal Use|In Production · Personal Use/);
+  assert.match(html, /Agent system (&middot;|·) In production \(personal use\)/);
+  assert.match(html, /<h2 class="hero-h2">Personal multi-agent system<\/h2>/);
   const m = main(html);
   for (const t of ['Ownership', 'Control', 'Replaceability', 'Transparency']) assert.match(m, new RegExp(`<h3[^>]*>${t}</h3>`));
   assert.match(m, /Confidential AI for sensitive work/);
@@ -78,7 +106,8 @@ test('Tool cases: all sections present', { skip }, () => {
     const m = main(read(`projects/${p}/index.html`));
     for (const id of ['problem', 'features', 'how-it-works', 'engineering', 'facts', 'status']) assert.match(m, new RegExp(`id="${id}"`), `${p}#${id}`);
     assert.ok((m.match(/class="flow-step/g) ?? []).length >= 5, `${p} flow`);
-    assert.match(m, /au-status-dot-warning/, `${p} orange badge dot`);
+    assert.match(m, /<span class="au-status-dot t-dot"/, `${p} badge dot in the case colour`);
+    assert.doesNotMatch(m, /au-status-dot-warning/, `${p} no orange dot`);
     assert.doesNotMatch(m, /<span class="k">Repository<\/span>|repository is private|Next case study\./i, p);
   }
   const dl = main(read('projects/datalayer-spec-validator/index.html'));
@@ -88,12 +117,31 @@ test('Tool cases: all sections present', { skip }, () => {
   assert.match(main(read('projects/gtm-ai-toolkit/index.html')), /browser add-on/i);
   const ga4 = main(read('projects/ga4-property-auditor/index.html'));
   assert.match(ga4, /hosting optional/);
-  assert.match(read('projects/ga4-property-auditor/index.html'), /In development · Study/);
+  assert.match(read('projects/ga4-property-auditor/index.html'), /Web app · In development/);
   assert.match(dl, /Developers validate their own implementation/);
   const tone = { 'gtm-ai-toolkit': 'copper', 'datalayer-spec-validator': 'violet', 'ga4-property-auditor': 'sono' } as const;
   for (const p of casePages) assert.match(read(`projects/${p}/index.html`), new RegExp(`<body class="site-dots dots-b tone-${tone[p as keyof typeof tone]}">`), p);
-  const order = [...casePages, 'svg-dashboard-charts', 'custom-agent-os'];
-  for (let i = 0; i < 4; i++) assert.match(main(read(`projects/${order[i]}/index.html`)), new RegExp(`href="${esc(B)}/projects/${order[i + 1]}/"[^>]*>Next:`), `${order[i]} next`);
+  for (let i = 0; i < order.length - 1; i++) assert.match(main(read(`projects/${order[i]}/index.html`)), new RegExp(`href="${esc(B)}/projects/${order[i + 1]}/"[^>]*>Next:`), `${order[i]} next`);
+});
+
+test('Consent & Tracking Audits case: all sections, rose tone, final text from the 2026-12-03 briefing', { skip }, () => {
+  const html = read('projects/consent-tracking-audits/index.html');
+  assert.match(html, /<body class="site-dots dots-b tone-rose">/);
+  assert.match(html, /<h1>AI-Assisted Consent &amp; Tracking <span[^>]*>Audits<\/span><\/h1>/);
+  assert.match(html, /Agent workflow (&middot;|·) Used in client projects/);
+  assert.match(html, /<meta name="robots" content="noindex, nofollow"/);
+  assert.match(html, /<meta name="description" content="[^"]*embedded in an on-brand report\./);
+  const m = main(html);
+  for (const id of ['problem', 'approach', 'decisions', 'results', 'takeaways']) assert.match(m, new RegExp(`id="${id}"`), id);
+  assert.equal((m.match(/class="flow-step/g) ?? []).length, 4);
+  for (const t of ['Inventory', 'Design system', 'Audit', 'Handover']) assert.match(m, new RegExp(`<span class="flow-k">${t}</span>`));
+  for (const t of ['Classifying CMSs and web applications', 'Findings as tickets and briefings', 'Design system first', 'Isolated VM, read-only access', 'Iterate first, then codify']) assert.match(m, new RegExp(t));
+  for (const t of [/aren’t always visible right away/, /Firecrawl or Screaming Frog SEO Spider/, /Content Security Policy \(CSP\) header/, /Transparency and Consent Framework \(TCF\) string/, /users’ consent choices were not reliably respected/, /standard across all projects and analyses/, /affiliate provider’s tracking configuration/, /For example, multiple implementations of etracker/, /at least 30× faster than a manual one/, /less error-prone/]) assert.match(m, t);
+  const take = m.slice(m.indexOf('id="takeaways"'));
+  assert.equal((take.slice(0, take.indexOf('</section>')).match(/class="au-card[^"]*feature-item"/g) ?? []).length, 4, 'four takeaways');
+  // nothing left from the earlier draft
+  for (const t of [/are invisible\./, /Manual classification, together with the client/, /a work order, not an archive/, /right from the start/, /results that actually get fixed/, /together with the client\./]) assert.doesNotMatch(m, t);
+  assert.match(m, new RegExp(`href="${esc(B)}/projects/gtm-ai-toolkit/"[^>]*>Next:`));
 });
 
 test('SVG Dashboard Charts case: all 15 chart containers and the chart script', { skip }, () => {
@@ -125,9 +173,19 @@ test('Every page carries noindex, nofollow', { skip }, () => {
   }
 });
 
+test('Case pages: hero circuit and footer use the colour code (CSS hooks present)', { skip }, () => {
+  const css = walk(dist).filter((f) => f.endsWith('.css')).map((f) => readFileSync(f, 'utf8')).join('\n');
+  for (const c of ['cl-a', 'cl-b', 'cl-c', 'cn-a', 'cn-b']) assert.match(css, new RegExp(`\\.hero-circuit \\.${c}\\{(stroke|fill):var\\(--c-[234]00\\)`), c);
+  assert.match(css, /\.footer-confidential\{color:var\(--c-300\)\}/);
+  for (const p of order) {
+    const h = read(`projects/${p}/index.html`);
+    for (const c of ['cl-a', 'cl-b', 'cl-c', 'cn-a', 'cn-b']) assert.match(h, new RegExp(`<g class="${c}"`), `${p} ${c}`);
+  }
+});
+
 test('robots.txt and sitemap use the base path', { skip }, () => {
   assert.match(read('robots.txt'), /Disallow: \//);
   assert.match(read('robots.txt'), new RegExp(`https://mltmllr\\.github\\.io${esc(B)}/sitemap-index\\.xml`));
   const sm = read('sitemap-0.xml');
-  for (const p of ['custom-agent-os', 'svg-dashboard-charts', ...casePages]) assert.match(sm, new RegExp(`${esc(B)}/projects/${p}/`));
+  for (const p of ['custom-agent-os', 'svg-dashboard-charts', 'consent-tracking-audits', ...casePages]) assert.match(sm, new RegExp(`${esc(B)}/projects/${p}/`));
 });

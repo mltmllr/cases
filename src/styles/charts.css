@@ -28,7 +28,7 @@
 }
 .chart-subtitle {
   font-size: var(--au-text-xs, 0.75rem);
-  color: var(--au-text-tertiary);
+  color: var(--au-slate-300);
   margin-top: calc(-1 * var(--au-space-3));
   margin-bottom: var(--au-space-4);
 }
@@ -128,7 +128,7 @@
 /* ── Arc Diagram ─────────────────────────── */
 .arc-path { transition: opacity 0.3s, stroke-width 0.2s; cursor: default; }
 .arc-path.dimmed { opacity: 0.06; }
-.arc-path.highlighted { opacity: 0.9; }
+.arc-path.highlighted { opacity: 1; }
 .arc-node { cursor: default; transition: r 0.2s; }
 .arc-node:hover { r: 8; }
 
@@ -150,8 +150,8 @@
   height: 3px;
 }
 .metric-card[data-accent="crimson"]::before { background: var(--au-crimson-400); }
-.metric-card[data-accent="copper"]::before { background: var(--au-copper-400); }
-.metric-card[data-accent="steel"]::before { background: var(--au-steel-400); }
+.metric-card[data-accent="copper"]::before { background: var(--au-copper-300); }
+.metric-card[data-accent="steel"]::before { background: var(--au-steel-300); }
 .metric-card[data-accent="success"]::before { background: var(--au-success); }
 .metric-card-value {
   font-family: var(--au-font-mono);
@@ -162,7 +162,7 @@
 }
 .metric-card-label {
   font-size: var(--au-text-sm);
-  color: var(--au-text-tertiary);
+  color: var(--au-slate-300);
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -172,7 +172,7 @@
   text-align: center;
   font-family: var(--au-font-mono);
   font-size: var(--au-text-sm);
-  color: var(--au-text-tertiary);
+  color: var(--au-slate-300);
   padding: var(--au-space-8) var(--au-space-4);
   border-top: 1px solid var(--au-border-faint);
   margin-top: var(--au-space-12, 4rem);
@@ -221,3 +221,7 @@
   .chart-svg * { transition: none !important; animation: none !important; }
 }
 .chart-container { margin: 0; }
+
+/* Metric values in the brighter shades, so they read as clearly as the crimson one */
+.metric-card-value.au-text-copper { color: var(--au-copper-300); }
+.metric-card-value.au-text-steel { color: var(--au-steel-300); }

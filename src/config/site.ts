@@ -5,7 +5,7 @@ export { target };
 export const SITE_NAME = 'Malte Möller';
 export const TAGLINE = 'AI Case Studies';
 export const DESCRIPTION =
-  'AI Case Studies by Malte Möller: analytics tooling, a dependency-free chart kit and an agent operating system, built with AI coding agents. Case studies: GTM AI Toolkit, DataLayer Spec Validator, GA4 Property Auditor, SVG Dashboard Charts and Custom Agent OS.';
+  'AI Tools for Digital Analytics by Malte Möller: consent and tracking audits, analytics tooling, a dependency-free chart kit and an agent system, built with AI coding agents. Case studies: AI-Assisted Consent & Tracking Audits, GTM AI Toolkit, DataLayer Spec Validator, GA4 Property Auditor, SVG Dashboard Charts and Custom Agent OS.';
 
 /** Internal path with base: `url('/projects/gtm-ai-toolkit/')`. */
 export const url = (path = '/') => joinBase(target.base, path);
@@ -17,10 +17,11 @@ export const absoluteUrl = (path = '/') => new URL(url(path), target.site).href;
  * Colour code per case (see `.tone-*` in extras.css). Each case keeps its colour on the
  * home card (trace, badge, button) and on its page (accent, labels, tiles, flow).
  */
-export type Tone = 'copper' | 'violet' | 'sono' | 'crimson' | 'sky';
+export type Tone = 'copper' | 'violet' | 'sono' | 'rose' | 'crimson' | 'sky';
 
 /** Case studies, in the order of the home page and the navigation. */
 export const cases = [
+  { id: 'consent', label: 'AI-Assisted Consent & Tracking Audits', path: '/projects/consent-tracking-audits/', tone: 'rose' },
   { id: 'gtm', label: 'GTM AI Toolkit', path: '/projects/gtm-ai-toolkit/', tone: 'copper' },
   { id: 'datalayer', label: 'DataLayer Spec Validator', path: '/projects/datalayer-spec-validator/', tone: 'violet' },
   { id: 'ga4', label: 'GA4 Property Auditor', path: '/projects/ga4-property-auditor/', tone: 'sono' },

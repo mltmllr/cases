@@ -109,7 +109,7 @@ body.dots-b::before {
 .sect { padding: var(--au-space-20) var(--au-space-6); }
 .sect-void { background: var(--au-bg-void); }
 .sect-inner { max-width: 1120px; margin: 0 auto; }
-.sect-narrow { max-width: 800px; margin: 0 auto; }
+.sect-narrow { max-width: 1120px; margin: 0 auto; } /* heading uses the full width; .case-text keeps 800px */
 .sect-center { text-align: center; }
 .sect-center .sect-desc { margin-inline: auto; }
 .sect-label {
@@ -262,7 +262,7 @@ body.dots-b::before {
   display: grid; grid-template-columns: 11rem 1fr; gap: var(--au-space-4);
   padding: var(--au-space-4) 0; border-bottom: 1px solid var(--au-border-faint); margin: 0;
 }
-.facts dt, .facts .k { color: var(--au-text-tertiary); font-size: var(--au-text-xs); letter-spacing: 0.12em; text-transform: uppercase; padding-top: 0.2em; }
+.facts dt, .facts .k { color: var(--au-slate-300); font-size: var(--au-text-xs); letter-spacing: 0.12em; text-transform: uppercase; padding-top: 0.2em; }
 .facts .v { color: var(--au-text-primary); }
 
 /* --- Ablauf --- */
@@ -335,7 +335,7 @@ body.dots-b::before {
 .notice p:last-child { margin-bottom: 0; }
 
 /* --- Case studies --- */
-.case-text { max-width: 100%; }
+.case-text { max-width: 800px; }
 .case-text + .case-text { margin-top: var(--au-space-4); }
 .case-list { margin: 0; padding-left: 1.1em; }
 .case-list li { font-size: var(--au-text-sm); line-height: 1.6; color: var(--site-tile-text); margin: 0 0 var(--au-space-2); }

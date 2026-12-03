@@ -95,7 +95,8 @@
 .tone-sono    { --c-200: #a7f3d0; --c-300: #6ee7b7; --c-400: #34d399; --c-rgb: 52, 211, 153; }
 .tone-crimson { --c-200: #fbc8c8; --c-300: #f7a0a0; --c-400: #e8524e; --c-rgb: 232, 82, 78; }
 .tone-sky     { --c-200: #afc8d6; --c-300: #9cc0d0; --c-400: #7ea8ba; --c-rgb: 126, 168, 186; }
-.tone-copper, .tone-violet, .tone-sono, .tone-crimson, .tone-sky {
+.tone-rose    { --c-200: #f7c5d8; --c-300: #f09aba; --c-400: #d4587a; --c-rgb: 212, 88, 122; }
+.tone-copper, .tone-violet, .tone-sono, .tone-crimson, .tone-sky, .tone-rose {
   --c-tint: rgba(var(--c-rgb), 0.14);
   --c-tint-strong: rgba(var(--c-rgb), 0.26);
   --c-border: rgba(var(--c-rgb), 0.45);
@@ -132,6 +133,15 @@ body[class*='tone-'] .site-nav-links a[aria-current='page'] { box-shadow: inset 
   body[class*='tone-'] .hero h1 .accent { background: none; -webkit-text-fill-color: currentColor; color: CanvasText; }
 }
 
+/* --- Consent & Tracking Audits: main result card with a fact list --- */
+.case-highlight-solo { grid-template-columns: 1fr; }
+.result-main .role-k { display: block; }
+.result-main { margin-top: var(--au-space-12); padding: var(--au-space-8); }
+.result-main .result-scope { font-size: var(--au-text-base); line-height: 1.7; color: var(--site-tile-text); margin: 0; }
+.result-main .result-facts { max-width: none; margin: var(--au-space-6) 0 0; }
+.result-main .result-note { font-size: var(--au-text-sm); color: var(--site-tile-text); margin: var(--au-space-6) 0 0; }
+.result-main + .sect-grid { margin-top: var(--au-space-6); }
+
 /* --- Footer note --- */
 .footer-confidential {
   font-family: var(--au-font-mono); font-size: var(--au-text-xs); letter-spacing: 0.12em; text-transform: uppercase;
@@ -144,9 +154,9 @@ body[class*='tone-'] .site-nav-links a[aria-current='page'] { box-shadow: inset 
   .flow-step:hover .flow-card { transform: none; }
 }
 
-/* --- Navigation: six links need more room, so the menu button takes over below 1320px
+/* --- Navigation: seven links need more room, so the menu button takes over below 1400px
    (same rules as the 1100px block in site.css) --- */
-@media (max-width: 1320px) {
+@media (max-width: 1400px) {
   .site-nav { padding: 0 max(var(--au-space-4), env(safe-area-inset-right)) 0 max(var(--au-space-4), env(safe-area-inset-left)); }
   .site-nav-links { display: none; }
   .site-nav > nav { order: 2; }
@@ -162,3 +172,17 @@ body[class*='tone-'] .site-nav-links a[aria-current='page'] { box-shadow: inset 
   }
   .site-nav-links.open li { height: auto; }
 }
+
+/* --- Result card: labels in the case colour, readable on the tile background --- */
+.result-main .result-facts .k { color: var(--c-300); }
+
+/* --- Case pages: hero circuit lines and footer trace in the page's colour code --- */
+body[class*='tone-'] .hero-circuit .cl-a { stroke: var(--c-400); }
+body[class*='tone-'] .hero-circuit .cl-b { stroke: var(--c-300); }
+body[class*='tone-'] .hero-circuit .cl-c { stroke: var(--c-200); }
+body[class*='tone-'] .hero-circuit .cn-a { fill: var(--c-300); }
+body[class*='tone-'] .hero-circuit .cn-b { fill: var(--c-400); }
+body[class*='tone-'] .site-footer .au-trace-divider {
+  background: linear-gradient(90deg, transparent, rgba(var(--c-rgb), 0.45) 15%, var(--c-400) 50%, rgba(var(--c-rgb), 0.45) 85%, transparent);
+}
+body[class*='tone-'] .footer-confidential { color: var(--c-300); }

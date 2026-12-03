@@ -1,6 +1,6 @@
 # AI Case Studies — Malte Möller
 
-Static Astro site with five colour-coded case studies: GTM AI Toolkit, DataLayer Spec Validator, GA4 Property Auditor, SVG Dashboard Charts and Custom Agent OS. All tools and this site were built with AI coding agents. Dark circuit-board design with a fading dot grid, self-hosted fonts, **no tracking**. Confidential, non-public, `noindex`.
+Static Astro site with six colour-coded case studies: AI-Assisted Consent & Tracking Audits, GTM AI Toolkit, DataLayer Spec Validator, GA4 Property Auditor, SVG Dashboard Charts and Custom Agent OS. All tools, the audit workflow and this site were built with AI coding agents. Dark circuit-board design with a fading dot grid, self-hosted fonts, **no tracking**, no cookies, no third-party resources. Not indexed (`noindex, nofollow`), shared for job applications.
 
 - Repository: <https://github.com/mltmllr/cases>
 - Live URL: <https://mltmllr.github.io/cases/> (GitHub Pages, `noindex`)
@@ -25,6 +25,7 @@ CI order: `npm run build && npm test && npm run check:links -- dist`.
 | Page | Path | Colour |
 | --- | --- | --- |
 | Home | `/cases/` | — |
+| AI-Assisted Consent & Tracking Audits | `/cases/projects/consent-tracking-audits/` | rose |
 | GTM AI Toolkit | `/cases/projects/gtm-ai-toolkit/` | copper |
 | DataLayer Spec Validator | `/cases/projects/datalayer-spec-validator/` | violet |
 | GA4 Property Auditor | `/cases/projects/ga4-property-auditor/` | green |
@@ -47,6 +48,6 @@ tests/                         node:test (deploy config, built output)
 
 ## Deployment
 
-Push to `main` runs build, tests and link check, then deploys to GitHub Pages. One-time setting: Settings → Pages → Source: **GitHub Actions**.
+Push to `main` runs build, tests and link check, then deploys to GitHub Pages. Changes are prepared on a branch and merged only after approval; pull requests run build, tests and link check without deploying. One-time setting: Settings → Pages → Source: **GitHub Actions**.
 
 The workflows take the base path from the repository name (`SITE_BASE=/<repo>`), so the repository `cases` is served at `/cases/`. If the repository is renamed again, push to `main` or start the deploy workflow once (Actions → Deploy to GitHub Pages → Run workflow). Local builds use `/cases` unless `SITE_BASE` is set.
