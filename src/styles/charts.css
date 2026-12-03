@@ -227,3 +227,8 @@
 /* Metric values in the brighter shades, so they read as clearly as the crimson one */
 .metric-card-value.au-text-copper { color: var(--au-copper-300); }
 .metric-card-value.au-text-steel { color: var(--au-steel-300); }
+
+/* Readable chart text: charts.js draws axis labels, legends and captions in the tertiary
+   text colour (#4a5568, about 2.2:1 on the tile background). Inside chart tiles, map it to
+   the secondary colour (#7e8a9f, about 4.8:1, WCAG AA). */
+.chart-container { --au-text-tertiary: var(--au-text-secondary); }
