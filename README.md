@@ -1,3 +1,3 @@
-# Temporary Cases redirect test
+# Portfolio URL redirects
 
-This temporary GitHub Pages repository holds seven redirect pages and no portfolio content. The original cases repository and URL are unchanged.
+This repository serves the legacy GitHub Pages addresses as static redirect pages. The case studies are hosted at https://mltmllr-cases.vercel.app/. This repository does not contain the portfolio source or case-study content.
