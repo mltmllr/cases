@@ -1,2 +1,3 @@
-# cases-link-test
-Temporary GitHub Pages redirect test; only redirect HTML, no portfolio content.
+# Temporary Cases redirect test
+
+This temporary GitHub Pages repository holds seven redirect pages and no portfolio content. The original cases repository and URL are unchanged.
